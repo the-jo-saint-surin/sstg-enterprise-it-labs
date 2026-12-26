@@ -1,5 +1,7 @@
 # Endpoint Compliance and Health Audit
 
+![Endpoint compliance evidence and outcomes](../docs/SSTG_VISUAL_02_ENDPOINT_COMPLIANCE.png)
+
 Read-only offline Python portfolio lab evaluating **synthetic** Windows/macOS inventory against an explicit, editable illustrative policy. Separates noncompliance from unknown data and recommends human-reviewed next steps. Standard library only; no credentials or installations.
 
 ## Run
