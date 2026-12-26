@@ -1,0 +1,197 @@
+{
+  "as_of": "2026-12-01",
+  "assignment_count": 11,
+  "assignments": [
+    {
+      "assignment_id": "ASG-001",
+      "days_since_observed_use": 3,
+      "department": "operations",
+      "entitlement_id": "grp-operations-read",
+      "flags": [],
+      "last_used_at": "2026-11-28",
+      "recommendation": "REVIEW_KEEP",
+      "reviewer": "reviewer-ops",
+      "source": "DIRECT",
+      "user_id": "demo-001",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-002",
+      "days_since_observed_use": 16,
+      "department": "operations",
+      "entitlement_id": "grp-finance-request",
+      "flags": [
+        "OVERPRIVILEGED"
+      ],
+      "last_used_at": "2026-11-15",
+      "recommendation": "REVIEW_REMOVE",
+      "reviewer": "reviewer-finance",
+      "source": "DIRECT",
+      "user_id": "demo-001",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-003",
+      "days_since_observed_use": 214,
+      "department": "support",
+      "entitlement_id": "grp-support-ticket",
+      "flags": [
+        "STALE_ACCESS"
+      ],
+      "last_used_at": "2026-05-01",
+      "recommendation": "REVIEW_REMOVE",
+      "reviewer": "reviewer-support",
+      "source": "DIRECT",
+      "user_id": "demo-002",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-004",
+      "days_since_observed_use": 11,
+      "department": "finance",
+      "entitlement_id": "grp-finance-request",
+      "flags": [
+        "SOD_CONFLICT"
+      ],
+      "last_used_at": "2026-11-20",
+      "recommendation": "RESOLVE_SOD",
+      "reviewer": "reviewer-finance",
+      "source": "DIRECT",
+      "user_id": "demo-003",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-005",
+      "days_since_observed_use": 10,
+      "department": "finance",
+      "entitlement_id": "grp-finance-approve",
+      "flags": [
+        "SOD_CONFLICT"
+      ],
+      "last_used_at": "2026-11-21",
+      "recommendation": "RESOLVE_SOD",
+      "reviewer": "reviewer-finance",
+      "source": "DIRECT",
+      "user_id": "demo-003",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-006",
+      "days_since_observed_use": 61,
+      "department": "finance",
+      "entitlement_id": "grp-finance-request",
+      "flags": [
+        "INACTIVE_SUBJECT"
+      ],
+      "last_used_at": "2026-10-01",
+      "recommendation": "REVIEW_REMOVE",
+      "reviewer": "reviewer-finance",
+      "source": "DIRECT",
+      "user_id": "demo-004",
+      "user_status": "TERMINATED"
+    },
+    {
+      "assignment_id": "ASG-007",
+      "days_since_observed_use": null,
+      "department": "support",
+      "entitlement_id": "grp-support-ticket",
+      "flags": [
+        "USAGE_UNKNOWN"
+      ],
+      "last_used_at": null,
+      "recommendation": "ESCALATE",
+      "reviewer": "reviewer-support",
+      "source": "DIRECT",
+      "user_id": "demo-005",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-008",
+      "days_since_observed_use": 6,
+      "department": "operations",
+      "entitlement_id": "grp-archive-read",
+      "flags": [
+        "OWNER_UNKNOWN"
+      ],
+      "last_used_at": "2026-11-25",
+      "recommendation": "ESCALATE",
+      "reviewer": "reviewer-governance",
+      "source": "DIRECT",
+      "user_id": "demo-006",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-009",
+      "days_since_observed_use": 153,
+      "department": null,
+      "entitlement_id": "grp-operations-read",
+      "flags": [
+        "ORPHANED_SUBJECT",
+        "STALE_ACCESS"
+      ],
+      "last_used_at": "2026-07-01",
+      "recommendation": "ESCALATE",
+      "reviewer": "reviewer-ops",
+      "source": "DIRECT",
+      "user_id": "demo-999",
+      "user_status": "UNKNOWN"
+    },
+    {
+      "assignment_id": "ASG-010",
+      "days_since_observed_use": 8,
+      "department": "support",
+      "entitlement_id": "grp-support-ticket",
+      "flags": [
+        "INHERITED_ACCESS"
+      ],
+      "last_used_at": "2026-11-23",
+      "recommendation": "ESCALATE",
+      "reviewer": "reviewer-support",
+      "source": "INHERITED",
+      "user_id": "demo-008",
+      "user_status": "ACTIVE"
+    },
+    {
+      "assignment_id": "ASG-011",
+      "days_since_observed_use": 9,
+      "department": "finance",
+      "entitlement_id": "grp-finance-admin",
+      "flags": [
+        "PRIVILEGED_ENTITLEMENT"
+      ],
+      "last_used_at": "2026-11-22",
+      "recommendation": "ESCALATE",
+      "reviewer": "reviewer-finance",
+      "source": "DIRECT",
+      "user_id": "demo-007",
+      "user_status": "ACTIVE"
+    }
+  ],
+  "flagged_assignment_count": 10,
+  "review_id": "REV-2026-Q4",
+  "risk_counts": {
+    "INACTIVE_SUBJECT": 1,
+    "INHERITED_ACCESS": 1,
+    "ORPHANED_SUBJECT": 1,
+    "OVERPRIVILEGED": 1,
+    "OWNER_UNKNOWN": 1,
+    "PRIVILEGED_ENTITLEMENT": 1,
+    "SOD_CONFLICT": 2,
+    "STALE_ACCESS": 2,
+    "USAGE_UNKNOWN": 1
+  },
+  "snapshot_sha256": "2f745db2dcd349717a87e4c2a709777765ae4781aa09afd23079e8d3b1782e39",
+  "sod_conflicts": [
+    {
+      "assignments": [
+        "ASG-004",
+        "ASG-005"
+      ],
+      "entitlements": [
+        "grp-finance-approve",
+        "grp-finance-request"
+      ],
+      "user_id": "demo-003"
+    }
+  ]
+}

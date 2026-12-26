@@ -1,0 +1,72 @@
+{
+  "decisions": [
+    {
+      "assignment_id": "ASG-001",
+      "decision": "KEEP",
+      "justification": "Operations reader supports current synthetic duties.",
+      "reviewer": "reviewer-ops"
+    },
+    {
+      "assignment_id": "ASG-002",
+      "decision": "REMOVE",
+      "justification": "Finance request group is outside the operations role.",
+      "reviewer": "reviewer-finance"
+    },
+    {
+      "assignment_id": "ASG-003",
+      "decision": "REMOVE",
+      "justification": "Owner confirms support ticket access no longer required.",
+      "reviewer": "reviewer-support"
+    },
+    {
+      "assignment_id": "ASG-004",
+      "decision": "KEEP",
+      "justification": "Finance request remains required; approver entitlement will be removed.",
+      "reviewer": "reviewer-finance"
+    },
+    {
+      "assignment_id": "ASG-005",
+      "decision": "REMOVE",
+      "justification": "Independent reviewer confirms requester should not approve own requests.",
+      "reviewer": "reviewer-finance"
+    },
+    {
+      "assignment_id": "ASG-006",
+      "decision": "REMOVE",
+      "justification": "Synthetic HR record shows termination; coordinate offboarding separately.",
+      "reviewer": "reviewer-finance"
+    },
+    {
+      "assignment_id": "ASG-007",
+      "decision": "ESCALATE",
+      "justification": "Missing usage evidence; ask owner for business need confirmation.",
+      "reviewer": "reviewer-support"
+    },
+    {
+      "assignment_id": "ASG-008",
+      "decision": "ESCALATE",
+      "justification": "Resource has no assigned owner; governance must identify the approver.",
+      "reviewer": "reviewer-governance"
+    },
+    {
+      "assignment_id": "ASG-009",
+      "decision": "ESCALATE",
+      "justification": "Identity is absent from inventory; reconcile the authoritative source.",
+      "reviewer": "reviewer-ops"
+    },
+    {
+      "assignment_id": "ASG-010",
+      "decision": "ESCALATE",
+      "justification": "Membership is inherited; investigate and review upstream group.",
+      "reviewer": "reviewer-support"
+    },
+    {
+      "assignment_id": "ASG-011",
+      "decision": "ESCALATE",
+      "justification": "Privileged entitlement requires specialist review and independent approval.",
+      "reviewer": "reviewer-finance"
+    }
+  ],
+  "review_id": "REV-2026-Q4",
+  "snapshot_sha256": "2f745db2dcd349717a87e4c2a709777765ae4781aa09afd23079e8d3b1782e39"
+}

@@ -1,0 +1,176 @@
+{
+  "as_of": "2026-12-01",
+  "assignment_count": 11,
+  "attestation_sha256": "7d8f05789a5efcc5ac2837b7bbce75fa82ac24c265b932b8445acd91dafd2adb",
+  "attested_count": 11,
+  "counts": {
+    "escalate": 5,
+    "keep": 2,
+    "remove": 4
+  },
+  "directory_writes": 0,
+  "plan_sha256": "8022747099ca9526db9e968b2c5a859d5baa17a7c97928a42333c4f6965db193",
+  "proposed_removals": [
+    {
+      "assignment_id": "ASG-002",
+      "decision": "REMOVE",
+      "entitlement_id": "grp-finance-request",
+      "flags": [
+        "OVERPRIVILEGED"
+      ],
+      "justification": "Finance request group is outside the operations role.",
+      "postcondition": "Verify direct membership absent; reconcile effective access separately.",
+      "preconditions": [
+        "Re-query current account and entitlement IDs",
+        "Verify direct, non-privileged membership and current business need",
+        "Confirm fresh authorized change ticket before any write"
+      ],
+      "proposed_action": "REMOVE_DIRECT_MEMBERSHIP_ONLY",
+      "reviewer": "reviewer-finance",
+      "user_id": "demo-001"
+    },
+    {
+      "assignment_id": "ASG-003",
+      "decision": "REMOVE",
+      "entitlement_id": "grp-support-ticket",
+      "flags": [
+        "STALE_ACCESS"
+      ],
+      "justification": "Owner confirms support ticket access no longer required.",
+      "postcondition": "Verify direct membership absent; reconcile effective access separately.",
+      "preconditions": [
+        "Re-query current account and entitlement IDs",
+        "Verify direct, non-privileged membership and current business need",
+        "Confirm fresh authorized change ticket before any write"
+      ],
+      "proposed_action": "REMOVE_DIRECT_MEMBERSHIP_ONLY",
+      "reviewer": "reviewer-support",
+      "user_id": "demo-002"
+    },
+    {
+      "assignment_id": "ASG-005",
+      "decision": "REMOVE",
+      "entitlement_id": "grp-finance-approve",
+      "flags": [
+        "SOD_CONFLICT"
+      ],
+      "justification": "Independent reviewer confirms requester should not approve own requests.",
+      "postcondition": "Verify direct membership absent; reconcile effective access separately.",
+      "preconditions": [
+        "Re-query current account and entitlement IDs",
+        "Verify direct, non-privileged membership and current business need",
+        "Confirm fresh authorized change ticket before any write"
+      ],
+      "proposed_action": "REMOVE_DIRECT_MEMBERSHIP_ONLY",
+      "reviewer": "reviewer-finance",
+      "user_id": "demo-003"
+    },
+    {
+      "assignment_id": "ASG-006",
+      "decision": "REMOVE",
+      "entitlement_id": "grp-finance-request",
+      "flags": [
+        "INACTIVE_SUBJECT"
+      ],
+      "justification": "Synthetic HR record shows termination; coordinate offboarding separately.",
+      "postcondition": "Verify direct membership absent; reconcile effective access separately.",
+      "preconditions": [
+        "Re-query current account and entitlement IDs",
+        "Verify direct, non-privileged membership and current business need",
+        "Confirm fresh authorized change ticket before any write"
+      ],
+      "proposed_action": "REMOVE_DIRECT_MEMBERSHIP_ONLY",
+      "reviewer": "reviewer-finance",
+      "user_id": "demo-004"
+    }
+  ],
+  "retained_access": [
+    {
+      "assignment_id": "ASG-001",
+      "decision": "KEEP",
+      "entitlement_id": "grp-operations-read",
+      "flags": [],
+      "justification": "Operations reader supports current synthetic duties.",
+      "reviewer": "reviewer-ops",
+      "user_id": "demo-001"
+    },
+    {
+      "assignment_id": "ASG-004",
+      "decision": "KEEP",
+      "entitlement_id": "grp-finance-request",
+      "flags": [
+        "SOD_CONFLICT"
+      ],
+      "justification": "Finance request remains required; approver entitlement will be removed.",
+      "reviewer": "reviewer-finance",
+      "user_id": "demo-003"
+    }
+  ],
+  "review_id": "REV-2026-Q4",
+  "snapshot_sha256": "2f745db2dcd349717a87e4c2a709777765ae4781aa09afd23079e8d3b1782e39",
+  "status": "DRAFT_PLAN_ONLY",
+  "unresolved_escalations": [
+    {
+      "assignment_id": "ASG-007",
+      "decision": "ESCALATE",
+      "entitlement_id": "grp-support-ticket",
+      "flags": [
+        "USAGE_UNKNOWN"
+      ],
+      "justification": "Missing usage evidence; ask owner for business need confirmation.",
+      "next_step": "Obtain evidence or specialist review; no membership change proposed.",
+      "reviewer": "reviewer-support",
+      "user_id": "demo-005"
+    },
+    {
+      "assignment_id": "ASG-008",
+      "decision": "ESCALATE",
+      "entitlement_id": "grp-archive-read",
+      "flags": [
+        "OWNER_UNKNOWN"
+      ],
+      "justification": "Resource has no assigned owner; governance must identify the approver.",
+      "next_step": "Obtain evidence or specialist review; no membership change proposed.",
+      "reviewer": "reviewer-governance",
+      "user_id": "demo-006"
+    },
+    {
+      "assignment_id": "ASG-009",
+      "decision": "ESCALATE",
+      "entitlement_id": "grp-operations-read",
+      "flags": [
+        "ORPHANED_SUBJECT",
+        "STALE_ACCESS"
+      ],
+      "justification": "Identity is absent from inventory; reconcile the authoritative source.",
+      "next_step": "Obtain evidence or specialist review; no membership change proposed.",
+      "reviewer": "reviewer-ops",
+      "user_id": "demo-999"
+    },
+    {
+      "assignment_id": "ASG-010",
+      "decision": "ESCALATE",
+      "entitlement_id": "grp-support-ticket",
+      "flags": [
+        "INHERITED_ACCESS"
+      ],
+      "justification": "Membership is inherited; investigate and review upstream group.",
+      "next_step": "Obtain evidence or specialist review; no membership change proposed.",
+      "reviewer": "reviewer-support",
+      "user_id": "demo-008"
+    },
+    {
+      "assignment_id": "ASG-011",
+      "decision": "ESCALATE",
+      "entitlement_id": "grp-finance-admin",
+      "flags": [
+        "PRIVILEGED_ENTITLEMENT"
+      ],
+      "justification": "Privileged entitlement requires specialist review and independent approval.",
+      "next_step": "Obtain evidence or specialist review; no membership change proposed.",
+      "reviewer": "reviewer-finance",
+      "user_id": "demo-007"
+    }
+  ],
+  "unresolved_sod_conflicts": []
+}

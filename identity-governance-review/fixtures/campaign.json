@@ -1,0 +1,37 @@
+{
+  "review_id": "REV-2026-Q4",
+  "as_of": "2026-12-01",
+  "stale_days": 90,
+  "users": [
+    {"id":"demo-001","label":"Demo Avery","department":"operations","status":"ACTIVE"},
+    {"id":"demo-002","label":"Demo Casey","department":"support","status":"ACTIVE"},
+    {"id":"demo-003","label":"Demo Jordan","department":"finance","status":"ACTIVE"},
+    {"id":"demo-004","label":"Demo Taylor","department":"finance","status":"TERMINATED"},
+    {"id":"demo-005","label":"Demo Robin","department":"support","status":"ACTIVE"},
+    {"id":"demo-006","label":"Demo Quinn","department":"operations","status":"ACTIVE"},
+    {"id":"demo-007","label":"Demo Cameron","department":"finance","status":"ACTIVE"},
+    {"id":"demo-008","label":"Demo Morgan","department":"support","status":"ACTIVE"}
+  ],
+  "entitlements": [
+    {"id":"grp-operations-read","label":"Lab Operations Read","owner":"reviewer-ops","allowed_departments":["operations"],"privileged":false},
+    {"id":"grp-support-ticket","label":"Lab Support Tickets","owner":"reviewer-support","allowed_departments":["support"],"privileged":false},
+    {"id":"grp-finance-request","label":"Lab Finance Request","owner":"reviewer-finance","allowed_departments":["finance"],"privileged":false},
+    {"id":"grp-finance-approve","label":"Lab Finance Approve","owner":"reviewer-finance","allowed_departments":["finance"],"privileged":false},
+    {"id":"grp-archive-read","label":"Lab Archive Read","owner":null,"allowed_departments":["operations"],"privileged":false},
+    {"id":"grp-finance-admin","label":"Lab Finance Admin","owner":"reviewer-finance","allowed_departments":["finance"],"privileged":true}
+  ],
+  "assignments": [
+    {"id":"ASG-001","user_id":"demo-001","entitlement_id":"grp-operations-read","granted_at":"2026-01-01","last_used_at":"2026-11-28","source":"DIRECT"},
+    {"id":"ASG-002","user_id":"demo-001","entitlement_id":"grp-finance-request","granted_at":"2026-05-01","last_used_at":"2026-11-15","source":"DIRECT"},
+    {"id":"ASG-003","user_id":"demo-002","entitlement_id":"grp-support-ticket","granted_at":"2026-01-01","last_used_at":"2026-05-01","source":"DIRECT"},
+    {"id":"ASG-004","user_id":"demo-003","entitlement_id":"grp-finance-request","granted_at":"2026-01-01","last_used_at":"2026-11-20","source":"DIRECT"},
+    {"id":"ASG-005","user_id":"demo-003","entitlement_id":"grp-finance-approve","granted_at":"2026-01-01","last_used_at":"2026-11-21","source":"DIRECT"},
+    {"id":"ASG-006","user_id":"demo-004","entitlement_id":"grp-finance-request","granted_at":"2026-01-01","last_used_at":"2026-10-01","source":"DIRECT"},
+    {"id":"ASG-007","user_id":"demo-005","entitlement_id":"grp-support-ticket","granted_at":"2026-04-01","last_used_at":null,"source":"DIRECT"},
+    {"id":"ASG-008","user_id":"demo-006","entitlement_id":"grp-archive-read","granted_at":"2026-01-01","last_used_at":"2026-11-25","source":"DIRECT"},
+    {"id":"ASG-009","user_id":"demo-999","entitlement_id":"grp-operations-read","granted_at":"2026-01-01","last_used_at":"2026-07-01","source":"DIRECT"},
+    {"id":"ASG-010","user_id":"demo-008","entitlement_id":"grp-support-ticket","granted_at":"2026-01-01","last_used_at":"2026-11-23","source":"INHERITED"},
+    {"id":"ASG-011","user_id":"demo-007","entitlement_id":"grp-finance-admin","granted_at":"2026-01-01","last_used_at":"2026-11-22","source":"DIRECT"}
+  ],
+  "sod_pairs": [["grp-finance-request","grp-finance-approve"]]
+}
