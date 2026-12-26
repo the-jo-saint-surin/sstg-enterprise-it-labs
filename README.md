@@ -3,7 +3,7 @@
 
 [![SSTG offline lab CI](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/workflows/sstg-offline-ci.yml/badge.svg?branch=main)](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/workflows/sstg-offline-ci.yml)
 
-A practical, AI-assisted learning portfolio for enterprise IT support and identity security. These are runnable offline simulations with synthetic data, designed to show the workflow, reasoning, and evidence behind enterprise operations. They are not production deployments, vendor certifications, or claims of live Microsoft tenant experience.
+A reproducible, AI-assisted engineering portfolio for enterprise IT operations and identity security. These are runnable offline simulations with synthetic data, designed to show the workflow, reasoning, and evidence behind enterprise operations. They are not production deployments, vendor certifications, or claims of live Microsoft tenant experience.
 
 ## Projects
 
@@ -52,20 +52,20 @@ Python 3.10+; no third-party packages or credentials. From the repository root:
 python3 run_all_tests.py
 ```
 
-The runner executes all five test suites from their own folders. Individual READMEs contain demo commands, inputs, planned platform mappings, limitations, and interview walkthroughs. Expected outputs are included for endpoint and SOC labs; identity instructions show how to generate a local journal. All test cases were rerun on Python 3.12 in Linux; Mac/Windows and live platform integration have not been independently tested.
+The runner executes all five test suites from their own folders. Individual READMEs contain demo commands, inputs, planned platform mappings, limitations, and validation procedures. Expected fixture outputs are included for endpoint, SOC, access review and SSO/MFA labs; the identity lifecycle implements a reproducible local journal. All test cases were rerun on Python 3.12 in Linux; Mac/Windows and live platform integration have not been independently tested.
 
 ## Automated verification
 
-The five public offline projects have 70 core tests (37 initial, 17 governance and 16 SSO/MFA) and 11 verification tests. All 81 passed locally. The [first hosted GitHub Actions run](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/runs/51904555721) passed the initial three lab suites and verification checks on Python 3.10, 3.12 and 3.13, including deterministic endpoint and SOC fixture reports. The current badge reports the latest workflow status. The workflow uses read-only repository permissions, pinned actions and no live credentials. See [CI commands and boundaries](ci/README.md). This validates synthetic offline behavior, not production systems or a live identity integration.
+The five public offline projects have 70 core tests (37 initial, 17 governance and 16 SSO/MFA) and 11 verification tests. All 81 passed locally. The [expanded hosted GitHub Actions run](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/runs/51906062163) passed all five lab suites and verification checks on Python 3.10, 3.12 and 3.13, including deterministic endpoint and SOC fixture reports. The current badge reports the latest workflow status. The workflow uses read-only repository permissions, pinned actions and no live credentials. See [CI commands and boundaries](ci/README.md). This validates synthetic offline behavior, not production systems or a live identity integration.
 
-## Learning and interview approach
+## Engineering validation and scope
 
-- Explain the architecture and purpose before showing code.
-- Demonstrate normal and failure cases, verify resulting state, and discuss safe remediation.
-- Identify what is simulated vs. what an authorized Entra/Intune/Jamf/Sentinel integration would add.
-- Extend only after personally reproducing, modifying and explaining the lab.
+- Each module documents its system boundary, input fixture, control logic and expected output.
+- Positive and negative test cases exercise access policy, approval, evidence quality and safe failure behavior.
+- Platform mappings describe potential authorized integrations, not completed deployments.
+- Proposed extensions require independent test-tenant validation and reconciliation.
 
-This portfolio was developed with AI assistance as a learning and validation exercise. The source, tests and documented boundaries are included so reviewers can reproduce the results. It does not claim an employer deployment, production security assurance, role certification, or that a planned future integration is complete.
+Development used AI assistance. The source, tests and documented boundaries are included for independent reproducibility. This repository does not claim an employer deployment, production security assurance, vendor certification or completed live integration.
 
 ## Safety and privacy
 
