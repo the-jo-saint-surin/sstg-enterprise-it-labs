@@ -30,6 +30,16 @@ flowchart LR
 
 The labs are independent local demos, not a wired integration. The governance and SSO troubleshooting projects extend the lifecycle and incident concepts with periodic review and access-diagnosis practice. The diagram shows how identity, endpoint posture and investigation evidence can complement one another in an enterprise. No customer or employer data is used.
 
+## Visual lab walkthroughs
+
+Five original technical diagrams summarize the controls, expected evidence and reproducible results of each independent simulation. Select a project to inspect its visual:
+
+- [Identity lifecycle and controlled change](docs/SSTG_VISUAL_01_IDENTITY_LIFECYCLE.png)
+- [Endpoint posture and compliance](docs/SSTG_VISUAL_02_ENDPOINT_COMPLIANCE.png)
+- [SOC event triage](docs/SSTG_VISUAL_03_SOC_ALERT_TRIAGE.png)
+- [Identity governance and recertification](docs/SSTG_VISUAL_04_IDENTITY_GOVERNANCE.png)
+- [SSO and MFA troubleshooting](docs/SSTG_VISUAL_05_SSO_MFA_TROUBLESHOOTING.png)
+
 ## Identity lifecycle architecture
 
 ![Identity lifecycle simulation](docs/SSTG_IDENTITY_LIFECYCLE_ARCHITECTURE.png)
