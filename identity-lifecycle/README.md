@@ -1,5 +1,7 @@
 # Entra identity lifecycle lab | Stage 1
 
+![Identity lifecycle and approval workflow](../docs/SSTG_VISUAL_01_IDENTITY_LIFECYCLE.png)
+
 **Offline, synthetic, zero-cost training demo.** No tenant connection, Microsoft Graph calls, credentials, Microsoft licensing requirement or operational identity changes. This is a first-stage portfolio project demonstrating the workflow behind identity governance, not Microsoft's actual Lifecycle Workflows product. Never enter real personal information or employer/client data.
 
 ## What you will learn in one session
