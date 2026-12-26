@@ -1,0 +1,60 @@
+
+== identity-lifecycle ==
+test_cli_unapproved_and_unauthorized (test_cli.CLITests.test_cli_unapproved_and_unauthorized) ... ok
+test_full_cli_lifecycle (test_cli.CLITests.test_full_cli_lifecycle) ... ok
+test_confirmation_must_match_plan (test_lifecycle.LifecycleTests.test_confirmation_must_match_plan) ... ok
+test_dry_run_and_unapproved_apply (test_lifecycle.LifecycleTests.test_dry_run_and_unapproved_apply) ... ok
+test_duplicate_idempotency_and_conflict (test_lifecycle.LifecycleTests.test_duplicate_idempotency_and_conflict) ... ok
+test_joiner_mover_leaver (test_lifecycle.LifecycleTests.test_joiner_mover_leaver) ... ok
+test_leaver_revokes_seed_sessions (test_lifecycle.LifecycleTests.test_leaver_revokes_seed_sessions) ... ok
+test_protected_and_invalid_input (test_lifecycle.LifecycleTests.test_protected_and_invalid_input) ... ok
+test_reinit_does_not_overwrite (test_lifecycle.LifecycleTests.test_reinit_does_not_overwrite) ... ok
+test_stale_approved_plan_fails_closed (test_lifecycle.LifecycleTests.test_stale_approved_plan_fails_closed) ... ok
+test_stale_request_cannot_be_approved (test_lifecycle.LifecycleTests.test_stale_request_cannot_be_approved) ... ok
+test_tamper_and_partial_tail_fail_closed (test_lifecycle.LifecycleTests.test_tamper_and_partial_tail_fail_closed) ... ok
+test_unauthorized_actors (test_lifecycle.LifecycleTests.test_unauthorized_actors) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.570s
+
+OK
+
+== endpoint-health-audit ==
+test_cli_json_text_and_exit_codes (test_endpoint_audit.AuditTests.test_cli_json_text_and_exit_codes) ... ok
+test_deterministic_input_order (test_endpoint_audit.AuditTests.test_deterministic_input_order) ... ok
+test_editable_policy (test_endpoint_audit.AuditTests.test_editable_policy) ... ok
+test_fail_overrides_unknown_but_preserves_it (test_endpoint_audit.AuditTests.test_fail_overrides_unknown_but_preserves_it) ... ok
+test_future_and_naive_checkin_unknown (test_endpoint_audit.AuditTests.test_future_and_naive_checkin_unknown) ... ok
+test_invalid_policy_duplicate_and_empty_inventory (test_endpoint_audit.AuditTests.test_invalid_policy_duplicate_and_empty_inventory) ... ok
+test_missing_and_wrong_type_are_unknown (test_endpoint_audit.AuditTests.test_missing_and_wrong_type_are_unknown) ... ok
+test_negative_enrollment_encryption_and_patch (test_endpoint_audit.AuditTests.test_negative_enrollment_encryption_and_patch) ... ok
+test_numeric_os_comparison_and_invalid_version (test_endpoint_audit.AuditTests.test_numeric_os_comparison_and_invalid_version) ... ok
+test_pass_inclusive_checkin_boundary (test_endpoint_audit.AuditTests.test_pass_inclusive_checkin_boundary) ... ok
+test_stale_just_past_boundary (test_endpoint_audit.AuditTests.test_stale_just_past_boundary) ... ok
+test_unknown_platform (test_endpoint_audit.AuditTests.test_unknown_platform) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+OK
+
+== soc-alert-triage ==
+test_config (tests.DetectionTests.test_config) ... ok
+test_conflicting_id_excluded (tests.DetectionTests.test_conflicting_id_excluded) ... ok
+test_disabled_status_snapshot_and_active_conflict (tests.DetectionTests.test_disabled_status_snapshot_and_active_conflict) ... ok
+test_json_csv_and_cli_entry (tests.DetectionTests.test_json_csv_and_cli_entry) ... ok
+test_missing_and_bad_timestamp (tests.DetectionTests.test_missing_and_bad_timestamp) ... ok
+test_positive_chaindetect_and_correlate (tests.DetectionTests.test_positive_chaindetect_and_correlate) ... ok
+test_simultaneous_fails_not_prior (tests.DetectionTests.test_simultaneous_fails_not_prior) ... ok
+test_success_resets_and_id_stable (tests.DetectionTests.test_success_resets_and_id_stable) ... ok
+test_threshold_negative_and_duplicate (tests.DetectionTests.test_threshold_negative_and_duplicate) ... ok
+test_unfamiliar_only_explicit_known (tests.DetectionTests.test_unfamiliar_only_explicit_known) ... ok
+test_user_isolation (tests.DetectionTests.test_user_isolation) ... ok
+test_window_inclusive (tests.DetectionTests.test_window_inclusive) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+OK
+
+All three lab suites passed.

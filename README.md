@@ -1,2 +1,54 @@
-# sstg-enterprise-it-labs
-SSTG enterprise IT labs: identity lifecycle, endpoint compliance and SOC alert triage. Runnable offline simulations with test evidence.
+# SSTG Enterprise IT Labs
+**Identity • Endpoint Management • Security Operations**
+
+A practical, AI-assisted learning portfolio for enterprise IT support and identity security. These are runnable offline simulations with synthetic data, designed to show the workflow, reasoning, and evidence behind enterprise operations. They are not production deployments, vendor certifications, or claims of live Microsoft tenant experience.
+
+## Projects
+
+| Project | Skill demonstrated | Verified example |
+|---|---|---|
+| [01 Identity Lifecycle](identity-lifecycle/) | Joiner/mover/leaver, role-to-access mapping, human approval, least privilege, audit evidence | 13 automated tests pass, including full CLI and failed approval/execution scenarios |
+| [02 Endpoint Health Audit](endpoint-health-audit/) | Windows/macOS inventory, device posture, stale data, explicit policy and reporting | 12 tests pass; 5 synthetic devices: 1 compliant, 3 noncompliant, 1 unknown |
+| [03 SOC Alert Triage](soc-alert-triage/) | Event normalization, deduplication, configurable detections, evidence and triage | 12 tests pass; 11 synthetic events, 9 valid, 4 reviewable alerts |
+
+## How the labs connect
+
+```mermaid
+flowchart LR
+    A["HR lifecycle request"] --> B["Plan, approve, verify identity access"]
+    B --> C["Synthetic directory"]
+    D["Synthetic device inventory"] --> E["Policy evaluation and health evidence"]
+    F["Normalized sign-in and endpoint events"] --> G["Detection, context and analyst triage"]
+    C --> H["Identity decisions"]
+    E --> H
+    G --> H
+```
+
+The labs are independent local demos, not a wired integration. The diagram shows how identity, endpoint posture and investigation evidence can complement one another in an enterprise. No customer or employer data is used.
+
+## Identity lifecycle architecture
+
+![Identity lifecycle simulation](docs/SSTG_IDENTITY_LIFECYCLE_ARCHITECTURE.png)
+
+## Reproduce the evidence
+
+Python 3.10+; no third-party packages or credentials. From the repository root:
+
+```bash
+python3 run_all_tests.py
+```
+
+The runner executes all three test suites from their own folders. Individual READMEs contain demo commands, inputs, planned platform mappings, limitations, and interview walkthroughs. Expected outputs are included for endpoint and SOC labs; identity instructions show how to generate a local journal. All test cases were rerun on Python 3.12 in Linux; Mac/Windows and live platform integration have not been independently tested.
+
+## Learning and interview approach
+
+- Explain the architecture and purpose before showing code.
+- Demonstrate normal and failure cases, verify resulting state, and discuss safe remediation.
+- Identify what is simulated vs. what an authorized Entra/Intune/Jamf/Sentinel integration would add.
+- Extend only after personally reproducing, modifying and explaining the lab.
+
+This portfolio was developed with AI assistance as a learning and validation exercise. The source, tests and documented boundaries are included so reviewers can reproduce the results. It does not claim an employer deployment, production security assurance, role certification, or that a planned future integration is complete.
+
+## Safety and privacy
+
+All identities, devices, policy thresholds, and events are illustrative synthetic records. Only approved test environments should be used for future live integration; no secrets, employer configurations, Recovery Keys, tokens, real client records or production logs should be committed.
