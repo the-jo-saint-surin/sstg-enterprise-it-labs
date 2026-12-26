@@ -1,5 +1,7 @@
 # IDENTITY GOVERNANCE | ACCESS REVIEW & ATTESTATION LAB
 
+![Access review and attestation workflow](../docs/SSTG_VISUAL_04_IDENTITY_GOVERNANCE.png)
+
 **Project 2 of the IAM portfolio. Offline, synthetic, standard-library Python.** This project is a point-in-time access review, not another joiner/mover/leaver workflow. It demonstrates how an IAM analyst reconciles access over time, identifies risk, coordinates ownership decisions and produces a controlled remediation plan. No cloud tenant, software licenses, credentials or network calls; **no entitlement is changed by the lab**.
 
 ## What you are practicing
