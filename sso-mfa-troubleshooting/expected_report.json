@@ -1,0 +1,213 @@
+{
+  "ticket_count": 14,
+  "processed": 14,
+  "warnings": [
+    {
+      "log_row": 15,
+      "reason": "Missing required fields or non-object"
+    }
+  ],
+  "results": [
+    {
+      "ticket_id": "T01",
+      "category": "authentication",
+      "priority": "normal",
+      "findings": [
+        "primary_auth_failure"
+      ],
+      "owner": "Service desk",
+      "evidence": [
+        "E-T01"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Verify identity using approved procedure; review failure and approved account-recovery path.",
+      "closure": "User completes approved sign-in; confirm new successful event."
+    },
+    {
+      "ticket_id": "T02",
+      "category": "authorization",
+      "priority": "normal",
+      "findings": [
+        "assignment_missing"
+      ],
+      "owner": "App owner/IAM",
+      "evidence": [
+        "E-T02"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Compare intended access request to qualifying direct/group app assignment; obtain owner approval for correction.",
+      "closure": "Authorized entitlement and successful app access verified."
+    },
+    {
+      "ticket_id": "T03",
+      "category": "policy",
+      "priority": "normal",
+      "findings": [
+        "ca_denied"
+      ],
+      "owner": "Security/endpoint",
+      "evidence": [
+        "E-T03"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Collect policy result and device compliance evidence; review intended policy with owner. Do not weaken it.",
+      "closure": "Intended policy satisfied and fresh successful sign-in verified."
+    },
+    {
+      "ticket_id": "T04",
+      "category": "authentication",
+      "priority": "normal",
+      "findings": [
+        "mfa_enrollment_required"
+      ],
+      "owner": "IAM/helpdesk",
+      "evidence": [
+        "E-T04"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Confirm registration requirement in authentication details; direct verified user to approved enrollment/recovery.",
+      "closure": "Approved factor enrolled and fresh successful sign-in."
+    },
+    {
+      "ticket_id": "T05",
+      "category": "federation",
+      "priority": "normal",
+      "findings": [
+        "saml_cert_expired"
+      ],
+      "owner": "Application/IAM owner",
+      "evidence": [
+        "E-T05"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Compare documented certificate validity and trusted metadata; coordinate approved certificate rollover.",
+      "closure": "Owner verifies correct certificate and successful test with authorized account."
+    },
+    {
+      "ticket_id": "T06",
+      "category": "federation",
+      "priority": "normal",
+      "findings": [
+        "saml_metadata_mismatch"
+      ],
+      "owner": "Application/IAM owner",
+      "evidence": [
+        "E-T06"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Compare approved entity identifier, reply/ACS and metadata configuration on both sides; route change for approval.",
+      "closure": "Approved metadata matches and fresh SSO works."
+    },
+    {
+      "ticket_id": "T07",
+      "category": "federation",
+      "priority": "normal",
+      "findings": [
+        "oidc_metadata_mismatch"
+      ],
+      "owner": "Application owner",
+      "evidence": [
+        "E-T07"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Compare expected issuer, audience/client ID and registered redirect URI using configuration metadata only.",
+      "closure": "Owner validates approved configuration and authorized test succeeds."
+    },
+    {
+      "ticket_id": "T08",
+      "category": "provisioning",
+      "priority": "normal",
+      "findings": [
+        "provisioning_failed"
+      ],
+      "owner": "Provisioning/app owner",
+      "evidence": [
+        "E-T08"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Compare desired assignment, provisioning job status and target account; review failure and approved retry.",
+      "closure": "Target account/group exists, correct role verified, access succeeds."
+    },
+    {
+      "ticket_id": "T09",
+      "category": "service_outage",
+      "priority": "high",
+      "findings": [
+        "service_outage_confirmed"
+      ],
+      "owner": "Incident manager",
+      "evidence": [
+        "E-T09"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Correlate incident scope with confirmed synthetic service-health record; link parent incident, communicate impact.",
+      "closure": "Incident owner confirms recovery and representative user validates access."
+    },
+    {
+      "ticket_id": "T10",
+      "category": "access_verified",
+      "priority": "normal",
+      "findings": [],
+      "owner": "Service desk",
+      "evidence": [
+        "E-T10"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Confirm user can reach intended resource; record successful test.",
+      "closure": "User confirms restored access and support ticket records result."
+    },
+    {
+      "ticket_id": "T11",
+      "category": "insufficient_evidence",
+      "priority": "normal",
+      "findings": [],
+      "owner": "Service desk",
+      "evidence": [],
+      "matched_log_count": 0,
+      "next_step": "Collect a fresh correlation ID/time, affected scope, and relevant read-only logs. Investigate service scope if multiple users.",
+      "closure": "Evidence identifies a verified blocker or restored access."
+    },
+    {
+      "ticket_id": "T12",
+      "category": "authentication",
+      "priority": "normal",
+      "findings": [
+        "mfa_not_completed"
+      ],
+      "owner": "IAM/helpdesk",
+      "evidence": [
+        "E-T12"
+      ],
+      "matched_log_count": 1,
+      "next_step": "Review MFA stage and method availability; use verified-user recovery if needed.",
+      "closure": "Approved MFA completion recorded; app access works."
+    },
+    {
+      "ticket_id": "T13",
+      "category": "multiple_or_conflicting_signals",
+      "priority": "normal",
+      "findings": [
+        "assignment_missing"
+      ],
+      "owner": "IAM lead",
+      "evidence": [
+        "E-T13",
+        "E-T13B"
+      ],
+      "matched_log_count": 2,
+      "next_step": "Reconcile correlated evidence and event chronology; do not guess or change access.",
+      "closure": "One verified blocker or recovery established; document remaining risk."
+    },
+    {
+      "ticket_id": "T14",
+      "category": "insufficient_evidence",
+      "priority": "high",
+      "findings": [],
+      "owner": "Service desk",
+      "evidence": [],
+      "matched_log_count": 0,
+      "next_step": "Collect a fresh correlation ID/time, affected scope, and relevant read-only logs. Investigate service scope if multiple users.",
+      "closure": "Evidence identifies a verified blocker or restored access."
+    }
+  ]
+}

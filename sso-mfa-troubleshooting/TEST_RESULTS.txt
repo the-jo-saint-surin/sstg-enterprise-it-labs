@@ -1,0 +1,21 @@
+test_fixture_categories (test_cli_files.FileCLITests.test_fixture_categories) ... ok
+test_fixture_report_exact_reproducible (test_cli_files.FileCLITests.test_fixture_report_exact_reproducible) ... ok
+test_invalid_file_fails_without_partial_output (test_cli_files.FileCLITests.test_invalid_file_fails_without_partial_output) ... ok
+test_assignment (test_sso_triage.TroubleshootingTests.test_assignment) ... ok
+test_ca (test_sso_triage.TroubleshootingTests.test_ca) ... ok
+test_cli (test_sso_triage.TroubleshootingTests.test_cli) ... ok
+test_conflict (test_sso_triage.TroubleshootingTests.test_conflict) ... ok
+test_correlation (test_sso_triage.TroubleshootingTests.test_correlation) ... ok
+test_federation (test_sso_triage.TroubleshootingTests.test_federation) ... ok
+test_incident (test_sso_triage.TroubleshootingTests.test_incident) ... ok
+test_invalid_dedup (test_sso_triage.TroubleshootingTests.test_invalid_dedup) ... ok
+test_mfa (test_sso_triage.TroubleshootingTests.test_mfa) ... ok
+test_no_guess_from_successful_signin (test_sso_triage.TroubleshootingTests.test_no_guess_from_successful_signin) ... ok
+test_primary (test_sso_triage.TroubleshootingTests.test_primary) ... ok
+test_provisioning (test_sso_triage.TroubleshootingTests.test_provisioning) ... ok
+test_wrong_protocol_or_source (test_sso_triage.TroubleshootingTests.test_wrong_protocol_or_source) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.245s
+
+OK
