@@ -1,0 +1,26 @@
+test_cli_approval_output_only_and_no_overwrite (test_access_review.CLITests.test_cli_approval_output_only_and_no_overwrite) ... ok
+test_cli_expected_scan_and_review (test_access_review.CLITests.test_cli_expected_scan_and_review) ... ok
+test_bad_json_and_duplicate_keys (test_access_review.ReviewTests.test_bad_json_and_duplicate_keys) ... ok
+test_duplicate_or_unknown_entitlement_fails (test_access_review.ReviewTests.test_duplicate_or_unknown_entitlement_fails) ... ok
+test_expected_plan_and_proposed_removals_only (test_access_review.ReviewTests.test_expected_plan_and_proposed_removals_only) ... ok
+test_expected_scan_and_findings (test_access_review.ReviewTests.test_expected_scan_and_findings) ... ok
+test_inactive_or_overprivileged_keep_rejected (test_access_review.ReviewTests.test_inactive_or_overprivileged_keep_rejected) ... ok
+test_independent_approval_phrase_and_hash_binding (test_access_review.ReviewTests.test_independent_approval_phrase_and_hash_binding) ... ok
+test_invalid_dates_and_missing_fields (test_access_review.ReviewTests.test_invalid_dates_and_missing_fields) ... ok
+test_missing_or_unknown_review (test_access_review.ReviewTests.test_missing_or_unknown_review) ... ok
+test_orphaned_membership_escalates (test_access_review.ReviewTests.test_orphaned_membership_escalates) ... ok
+test_sod_must_remove_or_explicitly_escalate (test_access_review.ReviewTests.test_sod_must_remove_or_explicitly_escalate) ... ok
+test_stale_snapshot_binding (test_access_review.ReviewTests.test_stale_snapshot_binding) ... ok
+test_template_explicitly_blank (test_access_review.ReviewTests.test_template_explicitly_blank) ... ok
+test_unknown_or_sensitive_access_never_removal (test_access_review.ReviewTests.test_unknown_or_sensitive_access_never_removal) ... ok
+test_unknown_usage_is_not_stale (test_access_review.ReviewTests.test_unknown_usage_is_not_stale) ... ok
+test_wrong_reviewer_or_missing_reason (test_access_review.ReviewTests.test_wrong_reviewer_or_missing_reason) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.958s
+
+OK
+
+Runtime: Python 3.12.16
+Platform: Linux
+Synthetic campaign and plan; no network code or directory writes.
