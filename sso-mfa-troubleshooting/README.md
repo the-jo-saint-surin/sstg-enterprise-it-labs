@@ -2,7 +2,7 @@
 
 ![SSO and MFA diagnostic workflow](../docs/SSTG_VISUAL_05_SSO_MFA_TROUBLESHOOTING.png)
 
-Offline Python lab for junior IAM support-ticket triage. All users, apps, timestamps, errors and records are synthetic. No live identity tenant, employer system, real tokens, credentials or changes. The CLI sorts normalized observations into support categories and recommends next checks, owners and closure criteria; it does not establish a definitive root cause or perform remediation.
+Offline Python simulation for identity and access incident triage. All users, apps, timestamps, errors and records are synthetic. No live identity tenant, employer system, real tokens, credentials or changes. The CLI sorts normalized observations into support categories and recommends next checks, owners and closure criteria; it does not establish a definitive root cause or perform remediation.
 
 ## Run and verify
 
@@ -43,7 +43,7 @@ flowchart TD
 
 Ticket schema: ID, user, app, correlation ID, protocol, symptom, affected count. Log schema: ID, user, app, correlation ID, source, explicit observation, detail; timestamps are supplemental synthetic context. Exact duplicates collapse; conflicting event IDs are excluded, wrong user/app/correlation cannot become evidence, and incorrect sources or protocols are ignored. High impact (5+ affected or verified outage) escalates priority but does not prove an outage. In a real environment, correlate event time and stable IDs across services, verify service correlation IDs actually refer to the same activity, access log views using least privilege and retain only authorized evidence. This ruleset assumes evidence pre-normalized by an analyst; it does not parse authentic Entra logs or tokens, or establish causality from timestamps.
 
-## Teach-back in simple terms
+## Diagnostic concepts and control boundaries
 
 - **Authentication** establishes identity (password/MFA); **authorization** decides permitted resource or role; **provisioning** creates or updates the target account or entitlement. Successful IdP sign-in does not establish successful application authorization or provisioning.
 - **SAML** exchanges signed XML assertions between IdP and service provider. Support teams review approved entity identifiers, ACS/reply URL, trust metadata and validity.
@@ -53,9 +53,11 @@ Ticket schema: ID, user, app, correlation ID, protocol, symptom, affected count.
 - Provisioning and SSO are distinct. Review provisioning records, expected scope and target identity.
 - For a verified outage, link a parent incident and communicate impact. Confirm representative restoration instead of bulk access changes.
 
-## Interview exercise and measurable pass
+## Scenario validation and acceptance criteria
 
-Before running the lab, manually label all 14 tickets by blocker category, evidence ID, escalation owner and closure verification. Aim for at least 12/14 first pass and 14/14 after explanation. Run all 16 passing tests. No unsupported access grants, MFA exemptions, policy weakening, credential collection, unverified outage claims or closure based solely on IdP sign-in. Demonstrate T02 vs T08 (authorization vs provisioning), T03 vs T04 (policy vs registration), T05/T07 (SAML/OIDC), T11/T13/T14 (unknown/conflict/no confirmed outage) and T10 (access verified). Explain what was simulated and what you personally tested. This is an AI-assisted local synthetic lab, not a production deployment.
+The 14-case fixture specifies expected blocker category, evidence ID, escalation owner and closure verification. Run the 16 unit and CLI tests and compare the generated output to the expected report. Cases T02 and T08 distinguish authorization from provisioning; T03 and T04 distinguish policy denial from MFA registration; T05 and T07 cover SAML/OIDC configuration. T11, T13 and T14 cover missing or conflicting evidence and unconfirmed outages; T10 verifies resource access.
+
+The expected behavior excludes unsupported access grants, MFA exemptions, policy weakening, credential collection, unverified outage claims and closure based solely on IdP sign-in. This AI-assisted simulation uses synthetic records and does not represent a production deployment.
 
 ## Official references
 
