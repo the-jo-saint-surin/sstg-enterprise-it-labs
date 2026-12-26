@@ -2,9 +2,9 @@
 
 ![Identity lifecycle and approval workflow](../docs/SSTG_VISUAL_01_IDENTITY_LIFECYCLE.png)
 
-**Offline, synthetic, zero-cost training demo.** No tenant connection, Microsoft Graph calls, credentials, Microsoft licensing requirement or operational identity changes. This is a first-stage portfolio project demonstrating the workflow behind identity governance, not Microsoft's actual Lifecycle Workflows product. Never enter real personal information or employer/client data.
+**Offline identity lifecycle simulation with synthetic records.** No tenant connection, Microsoft Graph calls, credentials, Microsoft licensing requirement or operational identity changes. This is a first-stage portfolio project demonstrating the workflow behind identity governance, not Microsoft's actual Lifecycle Workflows product. Never enter real personal information or employer/client data.
 
-## What you will learn in one session
+## Architecture and workflow
 
 ```text
 HR request -> proposed change (before/after + group diff)
@@ -118,12 +118,12 @@ python3 lifecycle.py audit --actor auditor-alex
 
 Check Jordan still exists with `enabled: false`, empty `groups` and `active_sessions: 0`. The repeated execution reports `ALREADY_APPLIED` and changes nothing. Audit shows `hash_chain_verified: true`. The intentionally denied first execution and successful workflows are recorded. To see session revocation from a nonzero count, use a separate new journal or a new change ID to offboard seed user `demo-001` (never the protected account).
 
-### 5. Challenges to teach back
+### 5. Negative-path validation
 
-- Try to approve with `hr-jules`. Why does that fail? Can a requester execute?
-- Try requesting `demo-999` offboarding or an unapproved department. What protects the object?
-- Request a mover, approve it, then apply a different approved change to the same user before executing the first. Why is the first now stale? Re-request with a new change identifier.
-- In a **copy** of your JSONL journal, alter a character in a prior event without updating its hash. Verify the copied journal with `--journal copied.jsonl audit --actor auditor-alex`. Why does validation stop?
+- Attempt approval as `hr-jules`; verify that the requester cannot approve or execute the change.
+- Attempt offboarding for protected `demo-999` or request an unapproved department; verify the policy rejects the request.
+- Request a mover, approve it, then apply a different approved change to the same user before executing the first. Verify that the first approval is stale and a new change identifier is required.
+- In a **copy** of your JSONL journal, alter a character in a prior event without updating its hash. Verify the copied journal with `--journal copied.jsonl audit --actor auditor-alex`. Verify that hash-chain validation fails closed.
 
 ## How this maps to Microsoft Graph (reference only)
 
@@ -151,11 +151,11 @@ The local process uses an exclusive sidecar lock, validates the complete candida
 
 This is **append-only-style, not immutable or tamper-proof**: a person with file write access could alter and recompute the whole unanchored chain or delete/truncate the final complete records. Local file writes and a filesystem crash are not guaranteed transactional. The claim of a human approver is not cryptographically authenticated and approval has no expiry in this simulation. Production needs authenticated RBAC and approver identity, protected append/retention storage, external hash anchoring or signatures, centralized logging, monitoring, recovery and reconciliation, policy versioning, expiry and least-privilege enforcement independent of operator input. Never use real secrets in this lab or put live identity data into its journal.
 
-## Interview story (say only what you actually did)
+## Control implementation and evidence
 
-> I built and personally exercised an offline identity lifecycle workflow modeling Microsoft Entra joiner, mover and leaver changes. I separated HR requests, approval and execution, used an allowlisted department-to-group policy and a dry-run with before-and-after snapshots. I tested unapproved and unauthorized execution, duplicate request IDs, stale changes, protected users, session revocation and simulated offboarding. The local hash-linked journal lets me replay the evidence. It's a simulator, not production Entra deployment; the next step is a verified test tenant and least-privilege Graph adapter with real authentication and reconciliation.
+The simulator separates HR requests, approval and execution. A bounded department-to-group policy calculates the proposed before/after state, while explicit approval binds to the exact plan. Execution checks actor permissions and current state, rejects duplicates and stale changes, and preserves protected objects. Offboarding models disabling the user, removing scoped memberships and revoking simulated sessions.
 
-Review `build_plan`, `approve`, `apply`, `Journal.read` and the tests. Explain what you changed yourself, what an AI agent helped implement, and what you can demonstrate. This isn't evidence of production IAM work or professional certification.
+The hash-linked journal and test suite provide reproducible evidence of state transitions and failure behavior. The relevant routines are `build_plan`, `approve`, `apply` and `Journal.read`. See [Technical validation guide](VALIDATION_GUIDE.md) for control rationale and fault scenarios.
 
 ## Verification
 
