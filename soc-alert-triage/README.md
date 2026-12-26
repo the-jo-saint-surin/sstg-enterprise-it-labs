@@ -25,9 +25,9 @@ Input validation -> source/event ID dedup and conflicting-ID quarantine -> UTC e
 - **Disabled account:** explicit event account state or configured disabled-account snapshot; validate against actual event-time directory evidence, especially for a successful access attempt.
 - Endpoint context within the configured time window is corroboration to investigate, not proof that two events have the same cause. Alert status is needs_review, not confirmed compromise.
 
-## Interview proof and limitations
+## Verification cases and detection limitations
 
-Demonstrate the four alerts, evidence IDs, malformed-row warning and duplicate exclusion. Change failure_threshold from 3 to 4 to show the failure-chain alert suppressed by the revised policy. Explain a password typo/reset, VPN/travel, new managed device, stale credentials, event timestamp skew, and identity join errors as potential false positives. A real SOC would use stable identities, event ingestion windows, approved log retention, access permissions and escalation procedures. No production detection rates or outcomes are claimed.
+The bundled fixture produces four alerts with evidence IDs, one malformed-row warning and one duplicate exclusion. Raising `failure_threshold` from 3 to 4 suppresses the corresponding failure-chain alert in the counterfactual fixture. Potential false positives include password typo/reset, VPN or travel, new managed devices, stale credentials, timestamp skew and identity join errors. A real SOC would use stable identities, event ingestion windows, approved log retention, access permissions and escalation procedures. No production detection rates or outcomes are claimed.
 
 ## Microsoft platform mapping (conceptual)
 
