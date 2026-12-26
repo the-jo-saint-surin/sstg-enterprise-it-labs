@@ -1,6 +1,8 @@
 # SSTG Enterprise IT Labs
 **Identity • Endpoint Management • Security Operations**
 
+[![SSTG offline lab CI](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/workflows/sstg-offline-ci.yml/badge.svg?branch=main)](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/workflows/sstg-offline-ci.yml)
+
 A practical, AI-assisted learning portfolio for enterprise IT support and identity security. These are runnable offline simulations with synthetic data, designed to show the workflow, reasoning, and evidence behind enterprise operations. They are not production deployments, vendor certifications, or claims of live Microsoft tenant experience.
 
 ## Projects
@@ -39,6 +41,10 @@ python3 run_all_tests.py
 ```
 
 The runner executes all three test suites from their own folders. Individual READMEs contain demo commands, inputs, planned platform mappings, limitations, and interview walkthroughs. Expected outputs are included for endpoint and SOC labs; identity instructions show how to generate a local journal. All test cases were rerun on Python 3.12 in Linux; Mac/Windows and live platform integration have not been independently tested.
+
+## Automated verification
+
+The public offline projects have 37 core tests and 11 verification tests. The [first hosted GitHub Actions run](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/runs/51904555721) passed on Python 3.10, 3.12 and 3.13, including deterministic endpoint and SOC fixture reports. The workflow uses read-only repository permissions, pinned actions and no live credentials. See [CI commands and boundaries](ci/README.md). This validates synthetic offline behavior, not production systems or a live identity integration.
 
 ## Learning and interview approach
 
