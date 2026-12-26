@@ -1,0 +1,92 @@
+{
+  "input_count": 11,
+  "valid_events": 9,
+  "duplicate_rows": 1,
+  "excluded_conflicting_ids": [],
+  "warnings": [
+    {
+      "row": 9,
+      "reason": "missing user"
+    }
+  ],
+  "alert_count": 4,
+  "alerts": [
+    {
+      "alert_id": "6eddb62d22b856b2",
+      "rule": "failed_then_success",
+      "severity": "high",
+      "status": "needs_review",
+      "timestamp": "2027-01-02T08:03:00+00:00",
+      "user": "ava@example.invalid",
+      "anchor": "signin:S04",
+      "evidence": [
+        "signin:S01",
+        "signin:S02",
+        "signin:S03",
+        "signin:S04"
+      ],
+      "related_endpoint_context": [
+        "endpoint:E01"
+      ],
+      "reason": "3 unique prior failures in 15 minutes followed by success.",
+      "recommendations": [
+        "Confirm user activity and authentication method through approved process.",
+        "Review sign-in history and related endpoint events; escalate on corroboration."
+      ]
+    },
+    {
+      "alert_id": "3dac0be8970b2952",
+      "rule": "unfamiliar_context",
+      "severity": "medium",
+      "status": "needs_review",
+      "timestamp": "2027-01-02T08:06:00+00:00",
+      "user": "ben@example.invalid",
+      "anchor": "signin:S05",
+      "evidence": [
+        "signin:S05"
+      ],
+      "related_endpoint_context": [],
+      "reason": "Outside supplied known context: location. Not proof of compromise.",
+      "recommendations": [
+        "Check approved travel, VPN, proxy and managed-device changes.",
+        "Validate the baseline and authentication details before disposition."
+      ]
+    },
+    {
+      "alert_id": "5f78561a145c80a1",
+      "rule": "disabled_account_attempt",
+      "severity": "medium",
+      "status": "needs_review",
+      "timestamp": "2027-01-02T08:08:00+00:00",
+      "user": "old@example.invalid",
+      "anchor": "signin:S07",
+      "evidence": [
+        "signin:S07"
+      ],
+      "related_endpoint_context": [],
+      "reason": "Access attempt involving disabled account; basis: configured snapshot (verify event-time state)",
+      "recommendations": [
+        "Confirm account state at event time against authoritative directory/audit records.",
+        "Check approved service tasks, offboarding and subsequent sign-in activity; escalate if warranted."
+      ]
+    },
+    {
+      "alert_id": "38808b238e070830",
+      "rule": "disabled_account_attempt",
+      "severity": "high",
+      "status": "needs_review",
+      "timestamp": "2027-01-02T08:10:00+00:00",
+      "user": "former@example.invalid",
+      "anchor": "endpoint:E02",
+      "evidence": [
+        "endpoint:E02"
+      ],
+      "related_endpoint_context": [],
+      "reason": "Access attempt involving disabled account; basis: event status",
+      "recommendations": [
+        "Confirm account state at event time against authoritative directory/audit records.",
+        "Check approved service tasks, offboarding and subsequent sign-in activity; escalate if warranted."
+      ]
+    }
+  ]
+}

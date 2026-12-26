@@ -1,0 +1,17 @@
+test_config (tests.DetectionTests.test_config) ... ok
+test_conflicting_id_excluded (tests.DetectionTests.test_conflicting_id_excluded) ... ok
+test_disabled_status_snapshot_and_active_conflict (tests.DetectionTests.test_disabled_status_snapshot_and_active_conflict) ... ok
+test_json_csv_and_cli_entry (tests.DetectionTests.test_json_csv_and_cli_entry) ... ok
+test_missing_and_bad_timestamp (tests.DetectionTests.test_missing_and_bad_timestamp) ... ok
+test_positive_chaindetect_and_correlate (tests.DetectionTests.test_positive_chaindetect_and_correlate) ... ok
+test_simultaneous_fails_not_prior (tests.DetectionTests.test_simultaneous_fails_not_prior) ... ok
+test_success_resets_and_id_stable (tests.DetectionTests.test_success_resets_and_id_stable) ... ok
+test_threshold_negative_and_duplicate (tests.DetectionTests.test_threshold_negative_and_duplicate) ... ok
+test_unfamiliar_only_explicit_known (tests.DetectionTests.test_unfamiliar_only_explicit_known) ... ok
+test_user_isolation (tests.DetectionTests.test_user_isolation) ... ok
+test_window_inclusive (tests.DetectionTests.test_window_inclusive) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.005s
+
+OK

@@ -1,0 +1,31 @@
+{
+  "failure_threshold": 3,
+  "failure_window_minutes": 15,
+  "endpoint_window_minutes": 10,
+  "enabled_rules": [
+    "failed_then_success",
+    "unfamiliar_context",
+    "disabled_account_attempt"
+  ],
+  "known_contexts": {
+    "ava@example.invalid": {
+      "locations": [
+        "Boston"
+      ],
+      "devices": [
+        "LAB01"
+      ]
+    },
+    "ben@example.invalid": {
+      "locations": [
+        "Boston"
+      ],
+      "devices": [
+        "LAB02"
+      ]
+    }
+  },
+  "disabled_accounts": [
+    "old@example.invalid"
+  ]
+}
