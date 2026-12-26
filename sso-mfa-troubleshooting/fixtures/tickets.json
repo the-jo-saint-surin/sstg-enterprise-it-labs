@@ -1,0 +1,128 @@
+[
+  {
+    "ticket_id": "T01",
+    "user": "t01@example.invalid",
+    "app": "App-T01",
+    "correlation_id": "C-T01",
+    "protocol": "SAML",
+    "symptom": "Password has stopped working",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T02",
+    "user": "t02@example.invalid",
+    "app": "App-T02",
+    "correlation_id": "C-T02",
+    "protocol": "SAML",
+    "symptom": "Can sign into portal but app denies access",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T03",
+    "user": "t03@example.invalid",
+    "app": "App-T03",
+    "correlation_id": "C-T03",
+    "protocol": "OIDC",
+    "symptom": "Managed app denies laptop",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T04",
+    "user": "t04@example.invalid",
+    "app": "App-T04",
+    "correlation_id": "C-T04",
+    "protocol": "OIDC",
+    "symptom": "Registration required after signing in",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T05",
+    "user": "t05@example.invalid",
+    "app": "App-T05",
+    "correlation_id": "C-T05",
+    "protocol": "SAML",
+    "symptom": "SSO fails after certificate expiration",
+    "affected_count": 3
+  },
+  {
+    "ticket_id": "T06",
+    "user": "t06@example.invalid",
+    "app": "App-T06",
+    "correlation_id": "C-T06",
+    "protocol": "SAML",
+    "symptom": "SSO fails after configuration change",
+    "affected_count": 4
+  },
+  {
+    "ticket_id": "T07",
+    "user": "t07@example.invalid",
+    "app": "App-T07",
+    "correlation_id": "C-T07",
+    "protocol": "OIDC",
+    "symptom": "Application rejects sign-in",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T08",
+    "user": "t08@example.invalid",
+    "app": "App-T08",
+    "correlation_id": "C-T08",
+    "protocol": "SAML",
+    "symptom": "Login works but target account absent",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T09",
+    "user": "t09@example.invalid",
+    "app": "App-T09",
+    "correlation_id": "C-T09",
+    "protocol": "OIDC",
+    "symptom": "Multiple teams cannot access service",
+    "affected_count": 18
+  },
+  {
+    "ticket_id": "T10",
+    "user": "t10@example.invalid",
+    "app": "App-T10",
+    "correlation_id": "C-T10",
+    "protocol": "OIDC",
+    "symptom": "User reports access restored",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T11",
+    "user": "t11@example.invalid",
+    "app": "App-T11",
+    "correlation_id": "C-T11",
+    "protocol": "SAML",
+    "symptom": "No access, no diagnostic evidence",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T12",
+    "user": "t12@example.invalid",
+    "app": "App-T12",
+    "correlation_id": "C-T12",
+    "protocol": "OIDC",
+    "symptom": "MFA challenge did not complete",
+    "affected_count": 1
+  },
+  {
+    "ticket_id": "T13",
+    "user": "t13@example.invalid",
+    "app": "App-T13",
+    "correlation_id": "C-T13",
+    "protocol": "SAML",
+    "symptom": "App denial with conflicting observations",
+    "affected_count": 2
+  },
+  {
+    "ticket_id": "T14",
+    "user": "t14@example.invalid",
+    "app": "App-T14",
+    "correlation_id": "C-T14",
+    "protocol": "OIDC",
+    "symptom": "Widespread user reports without service-health evidence",
+    "affected_count": 12
+  }
+]

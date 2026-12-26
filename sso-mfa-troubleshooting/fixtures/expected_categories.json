@@ -1,0 +1,16 @@
+{
+  "T01": "authentication",
+  "T02": "authorization",
+  "T03": "policy",
+  "T04": "authentication",
+  "T05": "federation",
+  "T06": "federation",
+  "T07": "federation",
+  "T08": "provisioning",
+  "T09": "service_outage",
+  "T10": "access_verified",
+  "T11": "insufficient_evidence",
+  "T12": "authentication",
+  "T13": "multiple_or_conflicting_signals",
+  "T14": "insufficient_evidence"
+}

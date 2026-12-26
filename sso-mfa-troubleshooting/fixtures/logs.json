@@ -1,0 +1,157 @@
+[
+  {
+    "event_id": "E-T01",
+    "user": "t01@example.invalid",
+    "app": "App-T01",
+    "correlation_id": "C-T01",
+    "source": "signin",
+    "observation": "primary_auth_failure",
+    "detail": "Synthetic sign-in log: AADSTS50126; primary authentication failed.",
+    "timestamp": "2027-01-03T09:00:00Z"
+  },
+  {
+    "event_id": "E-T02",
+    "user": "t02@example.invalid",
+    "app": "App-T02",
+    "correlation_id": "C-T02",
+    "source": "app_assignment",
+    "observation": "assignment_missing",
+    "detail": "Synthetic assignment audit: no qualifying direct or group assignment; AADSTS50105.",
+    "timestamp": "2027-01-03T09:01:00Z"
+  },
+  {
+    "event_id": "E-T03",
+    "user": "t03@example.invalid",
+    "app": "App-T03",
+    "correlation_id": "C-T03",
+    "source": "conditional_access",
+    "observation": "ca_denied",
+    "detail": "Synthetic CA result: AADSTS53003; compliant device requirement not met.",
+    "timestamp": "2027-01-03T09:02:00Z"
+  },
+  {
+    "event_id": "E-T04",
+    "user": "t04@example.invalid",
+    "app": "App-T04",
+    "correlation_id": "C-T04",
+    "source": "authentication",
+    "observation": "mfa_enrollment_required",
+    "detail": "Synthetic auth details: required registration incomplete.",
+    "timestamp": "2027-01-03T09:03:00Z"
+  },
+  {
+    "event_id": "E-T05",
+    "user": "t05@example.invalid",
+    "app": "App-T05",
+    "correlation_id": "C-T05",
+    "source": "app_validation",
+    "observation": "saml_cert_expired",
+    "detail": "Synthetic SP configuration: trusted signing certificate expired.",
+    "timestamp": "2027-01-03T09:04:00Z"
+  },
+  {
+    "event_id": "E-T06",
+    "user": "t06@example.invalid",
+    "app": "App-T06",
+    "correlation_id": "C-T06",
+    "source": "app_validation",
+    "observation": "saml_metadata_mismatch",
+    "detail": "Synthetic comparison: approved entity and reply/ACS metadata differ.",
+    "timestamp": "2027-01-03T09:05:00Z"
+  },
+  {
+    "event_id": "E-T07",
+    "user": "t07@example.invalid",
+    "app": "App-T07",
+    "correlation_id": "C-T07",
+    "source": "app_validation",
+    "observation": "oidc_metadata_mismatch",
+    "detail": "Synthetic client configuration: expected issuer or audience differs.",
+    "timestamp": "2027-01-03T09:06:00Z"
+  },
+  {
+    "event_id": "E-T08",
+    "user": "t08@example.invalid",
+    "app": "App-T08",
+    "correlation_id": "C-T08",
+    "source": "provisioning",
+    "observation": "provisioning_failed",
+    "detail": "Synthetic provisioning record: approved assignment exists, target create job failed.",
+    "timestamp": "2027-01-03T09:07:00Z"
+  },
+  {
+    "event_id": "E-T09",
+    "user": "t09@example.invalid",
+    "app": "App-T09",
+    "correlation_id": "C-T09",
+    "source": "service_health",
+    "observation": "service_outage_confirmed",
+    "detail": "Synthetic service health: outage confirmed for same app and scope.",
+    "timestamp": "2027-01-03T09:08:00Z"
+  },
+  {
+    "event_id": "E-T10",
+    "user": "t10@example.invalid",
+    "app": "App-T10",
+    "correlation_id": "C-T10",
+    "source": "app_access",
+    "observation": "access_succeeded",
+    "detail": "Synthetic approved test confirms intended resource access.",
+    "timestamp": "2027-01-03T09:09:00Z"
+  },
+  {
+    "event_id": "E-T12",
+    "user": "t12@example.invalid",
+    "app": "App-T12",
+    "correlation_id": "C-T12",
+    "source": "authentication",
+    "observation": "mfa_not_completed",
+    "detail": "Synthetic authentication details: MFA challenge not completed.",
+    "timestamp": "2027-01-03T09:10:00Z"
+  },
+  {
+    "event_id": "E-T13",
+    "user": "t13@example.invalid",
+    "app": "App-T13",
+    "correlation_id": "C-T13",
+    "source": "app_assignment",
+    "observation": "assignment_missing",
+    "detail": "Synthetic assignment audit shows absent assignment.",
+    "timestamp": "2027-01-03T09:11:00Z"
+  },
+  {
+    "event_id": "E-T13B",
+    "user": "t13@example.invalid",
+    "app": "App-T13",
+    "correlation_id": "C-T13",
+    "source": "app_access",
+    "observation": "access_succeeded",
+    "detail": "Another synthetic event records successful access; sequence unknown.",
+    "timestamp": "2027-01-03T09:12:00Z"
+  },
+  {
+    "event_id": "E-WRONG",
+    "user": "other@example.invalid",
+    "app": "App-T11",
+    "correlation_id": "C-T11",
+    "source": "signin",
+    "observation": "primary_auth_failure",
+    "detail": "Synthetic sign-in log: AADSTS50126; primary authentication failed.",
+    "timestamp": "2027-01-03T09:13:00Z"
+  },
+  {
+    "event_id": "E-BAD",
+    "user": "broken@example.invalid",
+    "timestamp": "2027-01-03T09:14:00Z"
+  },
+  {
+    "event_id": "E-T02",
+    "user": "t02@example.invalid",
+    "app": "App-T02",
+    "correlation_id": "C-T02",
+    "source": "app_assignment",
+    "observation": "assignment_missing",
+    "detail": "Synthetic assignment audit: no qualifying direct or group assignment; AADSTS50105.",
+    "timestamp": "2027-01-03T09:01:00Z"
+  }
+]
