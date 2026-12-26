@@ -1,5 +1,7 @@
 # SOC Alert Triage Lab
 
+![SOC event normalization and triage](../docs/SSTG_VISUAL_03_SOC_ALERT_TRIAGE.png)
+
 Offline defensive portfolio simulation using normalized synthetic sign-in and endpoint logon events. No actual tenant, real identities, real log data, authentication, network calls, or automated incident response.
 
 ## Run
