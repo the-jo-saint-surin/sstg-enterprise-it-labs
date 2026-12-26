@@ -1,5 +1,7 @@
 # SSTG | SSO and MFA access troubleshooting
 
+![SSO and MFA diagnostic workflow](../docs/SSTG_VISUAL_05_SSO_MFA_TROUBLESHOOTING.png)
+
 Offline Python lab for junior IAM support-ticket triage. All users, apps, timestamps, errors and records are synthetic. No live identity tenant, employer system, real tokens, credentials or changes. The CLI sorts normalized observations into support categories and recommends next checks, owners and closure criteria; it does not establish a definitive root cause or perform remediation.
 
 ## Run and verify
