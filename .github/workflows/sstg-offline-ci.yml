@@ -40,7 +40,7 @@ jobs:
       - name: Reject unintended private configuration paths
         run: python -B ci/verify_public_boundary.py
 
-      - name: Run the three existing lab test suites
+      - name: Run all five lab test suites
         run: python -B run_all_tests.py
 
       - name: Check regression verifier
@@ -48,3 +48,4 @@ jobs:
 
       - name: Verify deterministic endpoint and SOC CLI outputs
         run: python -B ci/verify_offline_reports.py
+
