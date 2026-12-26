@@ -39,8 +39,8 @@ Expected: 5 total, 1 compliant, 3 noncompliant, 1 unknown. Inspect output and te
 - [Jamf Pro inventory changes](https://developer.jamf.com/jamf-pro/v11.14.0/changelog/11300-additions): distinguish lastContact and lastCheckIn, verify normalized fields before integration.
 - Patch evidence is simulated and requires an authoritative source in real use. Do not infer patch compliance from OS alone or collect recovery keys.
 
-## Interview talking points
+## Validation rationale and operational limitations
 
-Explain why missing evidence is not a pass, why numeric comparison and reproducible as-of dates matter, and how to turn findings into approved remediation tickets. Production requires verified inventory identity, access scoping, authorized baselines, data minimization and monitoring. Run a test for stale check-in or absent evidence to prove fail-safe handling.
+Missing evidence is not treated as a pass. Numeric version comparison and a fixed as-of timestamp make the audit reproducible. Stale check-in and absent evidence have explicit test coverage. Findings can inform authorized remediation tickets; production use would require verified inventory identity, access scoping, approved baselines, data minimization and monitoring.
 
 No employer/client data, credentials, network calls, actual policy changes or remediation. A compliant synthetic record is not a real device security assessment.
