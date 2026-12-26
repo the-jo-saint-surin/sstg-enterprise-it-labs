@@ -1,0 +1,241 @@
+{
+  "as_of": "2026-12-26T12:00:00+00:00",
+  "devices": [
+    {
+      "checks": [
+        {
+          "check": "encrypted",
+          "expected": true,
+          "observed": false,
+          "recommendation": "Verify disk encryption and recovery readiness; use approved change control.",
+          "status": "FAIL"
+        },
+        {
+          "check": "enrolled",
+          "expected": true,
+          "observed": true,
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "os_version",
+          "expected": "14.7",
+          "observed": "14.6",
+          "recommendation": "Review approved upgrade path and maintenance window.",
+          "status": "FAIL"
+        },
+        {
+          "check": "last_checkin",
+          "expected": "0-48 hours old",
+          "observed": {
+            "age_hours": 26.0,
+            "timestamp": "2026-12-25T10:00:00Z"
+          },
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "patch_status",
+          "expected": [
+            "current"
+          ],
+          "observed": "pending",
+          "recommendation": "Verify required updates and schedule approved patching/reboot.",
+          "status": "FAIL"
+        }
+      ],
+      "id": "mac-001",
+      "platform": "macos",
+      "status": "NONCOMPLIANT"
+    },
+    {
+      "checks": [
+        {
+          "check": "encrypted",
+          "expected": true,
+          "observed": null,
+          "recommendation": "Collect authoritative evidence.",
+          "status": "UNKNOWN"
+        },
+        {
+          "check": "enrolled",
+          "expected": true,
+          "observed": true,
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "os_version",
+          "expected": "14.7",
+          "observed": null,
+          "recommendation": "Refresh version inventory.",
+          "status": "UNKNOWN"
+        },
+        {
+          "check": "last_checkin",
+          "expected": "0-48 hours old",
+          "observed": "unknown",
+          "recommendation": "Verify timestamp/time zone; refresh inventory before asserting compliance.",
+          "status": "UNKNOWN"
+        },
+        {
+          "check": "patch_status",
+          "expected": [
+            "current"
+          ],
+          "observed": null,
+          "recommendation": "Obtain verified update assessment; do not infer patch status from OS alone.",
+          "status": "UNKNOWN"
+        }
+      ],
+      "id": "mac-002",
+      "platform": "macos",
+      "status": "UNKNOWN"
+    },
+    {
+      "checks": [
+        {
+          "check": "encrypted",
+          "expected": true,
+          "observed": true,
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "enrolled",
+          "expected": true,
+          "observed": true,
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "os_version",
+          "expected": "10.0.22631",
+          "observed": "10.0.26100",
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "last_checkin",
+          "expected": "0-48 hours old",
+          "observed": {
+            "age_hours": 29.0,
+            "timestamp": "2026-12-25T07:00:00Z"
+          },
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "patch_status",
+          "expected": [
+            "current"
+          ],
+          "observed": "current",
+          "recommendation": "",
+          "status": "PASS"
+        }
+      ],
+      "id": "win-001",
+      "platform": "windows",
+      "status": "COMPLIANT"
+    },
+    {
+      "checks": [
+        {
+          "check": "encrypted",
+          "expected": true,
+          "observed": true,
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "enrolled",
+          "expected": true,
+          "observed": true,
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "os_version",
+          "expected": "10.0.22631",
+          "observed": "10.0.22631",
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "last_checkin",
+          "expected": "0-48 hours old",
+          "observed": {
+            "age_hours": 96.0,
+            "timestamp": "2026-12-22T12:00:00Z"
+          },
+          "recommendation": "Check connectivity and management health; request a sync.",
+          "status": "FAIL"
+        },
+        {
+          "check": "patch_status",
+          "expected": [
+            "current"
+          ],
+          "observed": "current",
+          "recommendation": "",
+          "status": "PASS"
+        }
+      ],
+      "id": "win-002",
+      "platform": "windows",
+      "status": "NONCOMPLIANT"
+    },
+    {
+      "checks": [
+        {
+          "check": "encrypted",
+          "expected": true,
+          "observed": true,
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "enrolled",
+          "expected": true,
+          "observed": false,
+          "recommendation": "Verify device ownership and management assignment; repair enrollment through approved process.",
+          "status": "FAIL"
+        },
+        {
+          "check": "os_version",
+          "expected": "10.0.22631",
+          "observed": "10.0.26100",
+          "recommendation": "",
+          "status": "PASS"
+        },
+        {
+          "check": "last_checkin",
+          "expected": "0-48 hours old",
+          "observed": "2026-12-26T18:00:00Z",
+          "recommendation": "Verify timestamp/time zone; refresh inventory before asserting compliance.",
+          "status": "UNKNOWN"
+        },
+        {
+          "check": "patch_status",
+          "expected": [
+            "current"
+          ],
+          "observed": "overdue",
+          "recommendation": "Verify required updates and schedule approved patching/reboot.",
+          "status": "FAIL"
+        }
+      ],
+      "id": "win-003",
+      "platform": "windows",
+      "status": "NONCOMPLIANT"
+    }
+  ],
+  "policy_id": "DEMO-2026-12",
+  "summary": {
+    "COMPLIANT": 1,
+    "NONCOMPLIANT": 3,
+    "UNKNOWN": 1,
+    "total": 5
+  }
+}

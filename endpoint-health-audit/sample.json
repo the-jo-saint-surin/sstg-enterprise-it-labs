@@ -1,0 +1,7 @@
+{"policy":{"policy_id":"DEMO-2026-12","min_os":{"windows":"10.0.22631","macos":"14.7"},"require_encryption":true,"require_enrollment":true,"max_checkin_hours":48,"allowed_patch_statuses":["current"]},
+"devices":[
+{"id":"win-001","platform":"windows","os_version":"10.0.26100","encrypted":true,"enrolled":true,"last_checkin":"2026-12-25T07:00:00Z","patch_status":"current"},
+{"id":"mac-001","platform":"macos","os_version":"14.6","encrypted":false,"enrolled":true,"last_checkin":"2026-12-25T10:00:00Z","patch_status":"pending"},
+{"id":"win-002","platform":"windows","os_version":"10.0.22631","encrypted":true,"enrolled":true,"last_checkin":"2026-12-22T12:00:00Z","patch_status":"current"},
+{"id":"mac-002","platform":"macos","os_version":null,"encrypted":null,"enrolled":true,"last_checkin":"unknown","patch_status":null},
+{"id":"win-003","platform":"windows","os_version":"10.0.26100","encrypted":true,"enrolled":false,"last_checkin":"2026-12-26T18:00:00Z","patch_status":"overdue"}]}
