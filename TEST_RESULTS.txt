@@ -15,7 +15,7 @@ test_tamper_and_partial_tail_fail_closed (test_lifecycle.LifecycleTests.test_tam
 test_unauthorized_actors (test_lifecycle.LifecycleTests.test_unauthorized_actors) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 3.570s
+Ran 13 tests in 2.013s
 
 OK
 
@@ -34,7 +34,7 @@ test_stale_just_past_boundary (test_endpoint_audit.AuditTests.test_stale_just_pa
 test_unknown_platform (test_endpoint_audit.AuditTests.test_unknown_platform) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.008s
+Ran 12 tests in 0.009s
 
 OK
 
@@ -57,4 +57,70 @@ Ran 12 tests in 0.004s
 
 OK
 
-All three lab suites passed.
+== identity-governance-review ==
+test_cli_approval_output_only_and_no_overwrite (test_access_review.CLITests.test_cli_approval_output_only_and_no_overwrite) ... ok
+test_cli_expected_scan_and_review (test_access_review.CLITests.test_cli_expected_scan_and_review) ... ok
+test_bad_json_and_duplicate_keys (test_access_review.ReviewTests.test_bad_json_and_duplicate_keys) ... ok
+test_duplicate_or_unknown_entitlement_fails (test_access_review.ReviewTests.test_duplicate_or_unknown_entitlement_fails) ... ok
+test_expected_plan_and_proposed_removals_only (test_access_review.ReviewTests.test_expected_plan_and_proposed_removals_only) ... ok
+test_expected_scan_and_findings (test_access_review.ReviewTests.test_expected_scan_and_findings) ... ok
+test_inactive_or_overprivileged_keep_rejected (test_access_review.ReviewTests.test_inactive_or_overprivileged_keep_rejected) ... ok
+test_independent_approval_phrase_and_hash_binding (test_access_review.ReviewTests.test_independent_approval_phrase_and_hash_binding) ... ok
+test_invalid_dates_and_missing_fields (test_access_review.ReviewTests.test_invalid_dates_and_missing_fields) ... ok
+test_missing_or_unknown_review (test_access_review.ReviewTests.test_missing_or_unknown_review) ... ok
+test_orphaned_membership_escalates (test_access_review.ReviewTests.test_orphaned_membership_escalates) ... ok
+test_sod_must_remove_or_explicitly_escalate (test_access_review.ReviewTests.test_sod_must_remove_or_explicitly_escalate) ... ok
+test_stale_snapshot_binding (test_access_review.ReviewTests.test_stale_snapshot_binding) ... ok
+test_template_explicitly_blank (test_access_review.ReviewTests.test_template_explicitly_blank) ... ok
+test_unknown_or_sensitive_access_never_removal (test_access_review.ReviewTests.test_unknown_or_sensitive_access_never_removal) ... ok
+test_unknown_usage_is_not_stale (test_access_review.ReviewTests.test_unknown_usage_is_not_stale) ... ok
+test_wrong_reviewer_or_missing_reason (test_access_review.ReviewTests.test_wrong_reviewer_or_missing_reason) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.515s
+
+OK
+
+== sso-mfa-troubleshooting ==
+test_fixture_categories (test_cli_files.FileCLITests.test_fixture_categories) ... ok
+test_fixture_report_exact_reproducible (test_cli_files.FileCLITests.test_fixture_report_exact_reproducible) ... ok
+test_invalid_file_fails_without_partial_output (test_cli_files.FileCLITests.test_invalid_file_fails_without_partial_output) ... ok
+test_assignment (test_sso_triage.TroubleshootingTests.test_assignment) ... ok
+test_ca (test_sso_triage.TroubleshootingTests.test_ca) ... ok
+test_cli (test_sso_triage.TroubleshootingTests.test_cli) ... ok
+test_conflict (test_sso_triage.TroubleshootingTests.test_conflict) ... ok
+test_correlation (test_sso_triage.TroubleshootingTests.test_correlation) ... ok
+test_federation (test_sso_triage.TroubleshootingTests.test_federation) ... ok
+test_incident (test_sso_triage.TroubleshootingTests.test_incident) ... ok
+test_invalid_dedup (test_sso_triage.TroubleshootingTests.test_invalid_dedup) ... ok
+test_mfa (test_sso_triage.TroubleshootingTests.test_mfa) ... ok
+test_no_guess_from_successful_signin (test_sso_triage.TroubleshootingTests.test_no_guess_from_successful_signin) ... ok
+test_primary (test_sso_triage.TroubleshootingTests.test_primary) ... ok
+test_provisioning (test_sso_triage.TroubleshootingTests.test_provisioning) ... ok
+test_wrong_protocol_or_source (test_sso_triage.TroubleshootingTests.test_wrong_protocol_or_source) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.293s
+
+OK
+
+All five lab suites passed.
+test_boolean_and_integer_mismatch_fails (test_verify_offline_reports.VerificationTests.test_boolean_and_integer_mismatch_fails) ... ok
+test_changed_result_fails_without_emitting_contents (test_verify_offline_reports.VerificationTests.test_changed_result_fails_without_emitting_contents) ... ok
+test_expected_endpoint_nonzero_exit_is_not_a_ci_failure (test_verify_offline_reports.VerificationTests.test_expected_endpoint_nonzero_exit_is_not_a_ci_failure) ... ok
+test_invalid_input_rejected (test_verify_offline_reports.VerificationTests.test_invalid_input_rejected) ... ok
+test_json_key_order_and_format_are_ignored (test_verify_offline_reports.VerificationTests.test_json_key_order_and_format_are_ignored) ... ok
+test_no_partial_success_if_fixture_process_outputs_diagnostic (test_verify_offline_reports.VerificationTests.test_no_partial_success_if_fixture_process_outputs_diagnostic) ... ok
+test_wrong_exit_code_fails (test_verify_offline_reports.VerificationTests.test_wrong_exit_code_fails) ... ok
+test_empty_index_fails (test_verify_public_boundary.BoundaryTests.test_empty_index_fails) ... ok
+test_expected_public_paths (test_verify_public_boundary.BoundaryTests.test_expected_public_paths) ... ok
+test_guard_redacts_prohibited_path (test_verify_public_boundary.BoundaryTests.test_guard_redacts_prohibited_path) ... ok
+test_private_path_types (test_verify_public_boundary.BoundaryTests.test_private_path_types) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+
+OK
+endpoint: expected exit 1; report SHA-256=13372d4ce16733f61aa7d4306b0204174d119ff10a8a14d6b89613d086cb7ae8
+soc: expected exit 0; report SHA-256=2386fb56c266929ae6a35cc1ff95d0da6394cbef09f1266e0590ff4e1311865a
+SSTG OFFLINE REPORTS MATCH (synthetic fixtures only)

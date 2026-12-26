@@ -12,6 +12,8 @@ A practical, AI-assisted learning portfolio for enterprise IT support and identi
 | [01 Identity Lifecycle](identity-lifecycle/) | Joiner/mover/leaver, role-to-access mapping, human approval, least privilege, audit evidence | 13 automated tests pass, including full CLI and failed approval/execution scenarios |
 | [02 Endpoint Health Audit](endpoint-health-audit/) | Windows/macOS inventory, device posture, stale data, explicit policy and reporting | 12 tests pass; 5 synthetic devices: 1 compliant, 3 noncompliant, 1 unknown |
 | [03 SOC Alert Triage](soc-alert-triage/) | Event normalization, deduplication, configurable detections, evidence and triage | 12 tests pass; 11 synthetic events, 9 valid, 4 reviewable alerts |
+| [04 Identity Governance & Access Review](identity-governance-review/) | Review campaigns, attestation, separation of duties, safe remediation planning | 17 tests pass; 11 assignments reviewed, 4 proposed removals, 5 escalations, no writes |
+| [05 SSO & MFA Troubleshooting](sso-mfa-troubleshooting/) | Correlation, authentication/authorization, SAML/OIDC, MFA, provisioning, escalation | 16 tests pass; 14 synthetic tickets processed, 1 malformed-log warning |
 
 ## How the labs connect
 
@@ -26,7 +28,7 @@ flowchart LR
     G --> H
 ```
 
-The labs are independent local demos, not a wired integration. The diagram shows how identity, endpoint posture and investigation evidence can complement one another in an enterprise. No customer or employer data is used.
+The labs are independent local demos, not a wired integration. The governance and SSO troubleshooting projects extend the lifecycle and incident concepts with periodic review and access-diagnosis practice. The diagram shows how identity, endpoint posture and investigation evidence can complement one another in an enterprise. No customer or employer data is used.
 
 ## Identity lifecycle architecture
 
@@ -40,11 +42,11 @@ Python 3.10+; no third-party packages or credentials. From the repository root:
 python3 run_all_tests.py
 ```
 
-The runner executes all three test suites from their own folders. Individual READMEs contain demo commands, inputs, planned platform mappings, limitations, and interview walkthroughs. Expected outputs are included for endpoint and SOC labs; identity instructions show how to generate a local journal. All test cases were rerun on Python 3.12 in Linux; Mac/Windows and live platform integration have not been independently tested.
+The runner executes all five test suites from their own folders. Individual READMEs contain demo commands, inputs, planned platform mappings, limitations, and interview walkthroughs. Expected outputs are included for endpoint and SOC labs; identity instructions show how to generate a local journal. All test cases were rerun on Python 3.12 in Linux; Mac/Windows and live platform integration have not been independently tested.
 
 ## Automated verification
 
-The public offline projects have 37 core tests and 11 verification tests. The [first hosted GitHub Actions run](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/runs/51904555721) passed on Python 3.10, 3.12 and 3.13, including deterministic endpoint and SOC fixture reports. The workflow uses read-only repository permissions, pinned actions and no live credentials. See [CI commands and boundaries](ci/README.md). This validates synthetic offline behavior, not production systems or a live identity integration.
+The five public offline projects have 70 core tests (37 initial, 17 governance and 16 SSO/MFA) and 11 verification tests. All 81 passed locally. The [first hosted GitHub Actions run](https://github.com/the-jo-saint-surin/sstg-enterprise-it-labs/actions/runs/51904555721) passed the initial three lab suites and verification checks on Python 3.10, 3.12 and 3.13, including deterministic endpoint and SOC fixture reports. The current badge reports the latest workflow status. The workflow uses read-only repository permissions, pinned actions and no live credentials. See [CI commands and boundaries](ci/README.md). This validates synthetic offline behavior, not production systems or a live identity integration.
 
 ## Learning and interview approach
 
