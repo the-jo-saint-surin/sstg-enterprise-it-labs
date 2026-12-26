@@ -2,9 +2,9 @@
 
 ![Access review and attestation workflow](../docs/SSTG_VISUAL_04_IDENTITY_GOVERNANCE.png)
 
-**Project 2 of the IAM portfolio. Offline, synthetic, standard-library Python.** This project is a point-in-time access review, not another joiner/mover/leaver workflow. It demonstrates how an IAM analyst reconciles access over time, identifies risk, coordinates ownership decisions and produces a controlled remediation plan. No cloud tenant, software licenses, credentials or network calls; **no entitlement is changed by the lab**.
+**Offline access review and attestation simulation using synthetic records and standard-library Python.** This project is a point-in-time access review, not another joiner/mover/leaver workflow. It demonstrates how an IAM analyst reconciles access over time, identifies risk, coordinates ownership decisions and produces a controlled remediation plan. No cloud tenant, software licenses, credentials or network calls; **no entitlement is changed by the lab**.
 
-## What you are practicing
+## Review workflow and control boundaries
 
 ```text
 Synthetic HR + entitlement + access inventory
@@ -26,9 +26,9 @@ Synthetic HR + entitlement + access inventory
 
 **IAM vocabulary:** Access review/recertification asks whether an identity still needs a resource. Attestation is a reviewer's documented decision and justification. Separation of duties (SoD) prevents one person from holding conflicting functions. A finding is evidence requiring review, not proof of misconduct. A recommendation does not authorize its execution.
 
-## 1. Start the lab on your personal computer
+## 1. Initialize the review campaign
 
-Extract `IDENTITY_GOVERNANCE_ACCESS_REVIEW_LAB.zip`; open Terminal in the extracted `identity-governance-review` folder. Python 3.10+ recommended. macOS/Linux commands:
+Run the following from the `identity-governance-review` project directory. Python 3.10+ recommended. macOS/Linux commands:
 
 ```bash
 python3 --version
@@ -53,7 +53,7 @@ The built-in fixture uses a fixed synthetic campaign date of December 1, 2026, a
 
 These are fabricated identities and group labels; none are actual Entra roles or memberships. Source-of-truth accuracy, business need and actual entitlement semantics need confirmation even for the routine-looking rows. The reviewer examples are training decisions, not real approvals.
 
-## 2. Learn how to attest the entire campaign
+## 2. Attest the entire campaign
 
 Generate an empty snapshot-bound attestation file, then open it in a text editor:
 
@@ -89,12 +89,12 @@ Inspect the displayed plan. Type the exact phrase the program displays (`APPROVE
 
 Verify sample results by opening that JSON file: 2 KEEP, 4 REMOVE proposals (ASG-002/003/005/006), 5 ESCALATE, `directory_writes: 0`, status `APPROVED_PLAN_ONLY_NOT_EXECUTED`. The one SoD conflict is resolved only prospectively if the approved removal is later performed and verified. `fixtures/expected_draft_plan.json` is the deterministic preview without approval. The approved plan uses a current timestamp, so it is not byte-identical each time.
 
-## 4. Teach the controls back
+## 4. Negative-path validation
 
-- Change ASG-007 to REMOVE in a copy of the sample attestation. Why is unknown usage different from stale usage? The plan must fail.
-- Change ASG-004 and ASG-005 to KEEP. Why is this incompatible with SoD? The plan must fail.
-- Change the reviewer for ASG-001 to `reviewer-finance`. Why is ownership material? The plan must fail.
-- Change the campaign date in a copy and pass `--fixture my_campaign.json` before the command. Why must the snapshot be re-attested rather than reusing old decisions?
+- Change ASG-007 to REMOVE in a copy of the sample attestation. Verify that unknown usage is not treated as stale usage and the plan fails.
+- Change ASG-004 and ASG-005 to KEEP. Verify that the separation-of-duties constraint rejects retaining both.
+- Change the reviewer for ASG-001 to `reviewer-finance`. Verify that the unauthorized reviewer is rejected.
+- Change the campaign date in a copy and pass `--fixture my_campaign.json` before the command. Verify that a changed snapshot requires renewed attestation.
 - Examine each proposed action's preconditions and postcondition. The lab makes no membership changes. After a real approved operation, effective access still needs independent verification, including nested groups, application roles, other access paths and source system ownership.
 
 ## Mapping to real Microsoft Entra / Microsoft Graph
@@ -108,9 +108,9 @@ Microsoft Entra access reviews can evaluate group, application or role access us
 
 Official references reviewed December 2026; no live permissions, service integration or license eligibility tested. Verify current documentation before any later, separately approved test-tenant work.
 
-## Interview practice
+## Verified outcomes and control evidence
 
-After you personally complete this lab, explain in your own words: “I worked through a synthetic access recertification of 11 memberships. I distinguished out-of-role, stale, orphaned, inactive, inherited and privileged access with evidence-based review. I applied resource-owner attestation, blocked two conflicting financial entitlements from both being kept, and created a hash-bound plan requiring independent approval. The result was 4 proposed removals and 5 escalations rather than unsafe automatic removal. The program never modified a real directory.” Be transparent about the AI-assisted implementation and what you verified yourself. No claim of production Entra experience or certification.
+The sample access review evaluates 11 synthetic memberships, identifies 10 flagged assignments, and produces 2 retained decisions, 4 proposed direct-membership removals and 5 escalations. The independent approver binds confirmation to an exact, hash-identified plan. An unresolved identity, owner or usage observation, inherited membership or privileged entitlement is escalated rather than automatically removed. No directory write is made. The results are suitable for testing review logic, not evidence of production recertification.
 
 ## Verification and limitations
 
