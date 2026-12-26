@@ -1,0 +1,96 @@
+[
+  {
+    "event_id": "S01",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:00:00Z",
+    "user": "ava@example.invalid",
+    "outcome": "failure",
+    "location": "Boston",
+    "device": "LAB01",
+    "ip": "192.0.2.10",
+    "account_status": ""
+  },
+  {
+    "event_id": "S02",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:01:00Z",
+    "user": "ava@example.invalid",
+    "outcome": "failure",
+    "location": "Boston",
+    "device": "LAB01",
+    "ip": "192.0.2.10",
+    "account_status": ""
+  },
+  {
+    "event_id": "S03",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:02:00Z",
+    "user": "ava@example.invalid",
+    "outcome": "failure",
+    "location": "Boston",
+    "device": "LAB01",
+    "ip": "192.0.2.10",
+    "account_status": ""
+  },
+  {
+    "event_id": "S04",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:03:00Z",
+    "user": "ava@example.invalid",
+    "outcome": "success",
+    "location": "Boston",
+    "device": "LAB01",
+    "ip": "192.0.2.10",
+    "account_status": ""
+  },
+  {
+    "event_id": "S05",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:06:00Z",
+    "user": "ben@example.invalid",
+    "outcome": "success",
+    "location": "Synthetic remote",
+    "device": "LAB02",
+    "ip": "198.51.100.20",
+    "account_status": ""
+  },
+  {
+    "event_id": "S06",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:07:00Z",
+    "user": "unknown@example.invalid",
+    "outcome": "success",
+    "location": "Unknown",
+    "device": "LAB05",
+    "ip": "203.0.113.30",
+    "account_status": ""
+  },
+  {
+    "event_id": "S07",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:08:00Z",
+    "user": "old@example.invalid",
+    "outcome": "failure",
+    "location": "Boston",
+    "device": "LAB03",
+    "ip": "192.0.2.15",
+    "account_status": ""
+  },
+  {
+    "event_id": "S02",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:01:00Z",
+    "user": "ava@example.invalid",
+    "outcome": "failure",
+    "location": "Boston",
+    "device": "LAB01",
+    "ip": "192.0.2.10",
+    "account_status": ""
+  },
+  {
+    "event_id": "BAD01",
+    "source": "signin",
+    "timestamp": "2027-01-02T08:09:00Z",
+    "outcome": "failure"
+  }
+]

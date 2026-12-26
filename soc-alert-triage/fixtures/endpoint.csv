@@ -1,0 +1,3 @@
+event_id,source,timestamp,user,outcome,location,device,ip,account_status
+E01,endpoint,2027-01-02T08:05:00Z,ava@example.invalid,success,Boston,LAB01,192.0.2.10,active
+E02,endpoint,2027-01-02T08:10:00Z,former@example.invalid,success,Boston,LAB04,192.0.2.22,disabled
