@@ -1,0 +1,346 @@
+{
+  "start": "2026-12-01T08:00:00Z",
+  "people": {
+    "demo-701": {
+      "department": "Finance",
+      "status": "ACTIVE",
+      "manager": "manager-finance"
+    },
+    "demo-702": {
+      "department": "Support",
+      "status": "ACTIVE",
+      "manager": "manager-support"
+    },
+    "demo-703": {
+      "department": "Finance",
+      "status": "INACTIVE",
+      "manager": "manager-finance"
+    }
+  },
+  "catalog": {
+    "FIN_REQUEST": {
+      "departments": [
+        "Finance"
+      ],
+      "owner": "owner-payments",
+      "maximum_hours": 48
+    },
+    "FIN_APPROVE": {
+      "departments": [
+        "Finance"
+      ],
+      "owner": "owner-payments",
+      "maximum_hours": 24
+    },
+    "HELPDESK_L2": {
+      "departments": [
+        "Support"
+      ],
+      "owner": "owner-it",
+      "maximum_hours": 72
+    }
+  },
+  "sod": [
+    [
+      "FIN_REQUEST",
+      "FIN_APPROVE"
+    ]
+  ],
+  "actors": {
+    "operators": [
+      "operator-iam"
+    ],
+    "auditors": [
+      "auditor-iga"
+    ],
+    "security_approvers": [
+      "approver-security"
+    ],
+    "connector_simulators": [
+      "connector-fixture"
+    ],
+    "expiry_services": [
+      "service-expiry"
+    ]
+  },
+  "events": [
+    {
+      "id": "EV-001",
+      "at": "2026-12-01T08:01:00Z",
+      "kind": "request",
+      "actor": "demo-701",
+      "request": "REQ-701",
+      "person": "demo-701",
+      "entitlement": "FIN_REQUEST",
+      "expires": "2026-12-01T16:00:00Z",
+      "reason": "Documented business need for time-limited training assignment"
+    },
+    {
+      "id": "EV-002",
+      "at": "2026-12-01T08:02:00Z",
+      "kind": "approval",
+      "actor": "owner-payments",
+      "request": "REQ-701",
+      "stage": "owner",
+      "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+      "decision": "APPROVE",
+      "reason": "Verified business need and appropriate access duration"
+    },
+    {
+      "id": "EV-003",
+      "at": "2026-12-01T08:03:00Z",
+      "kind": "approval",
+      "actor": "demo-701",
+      "request": "REQ-701",
+      "stage": "manager",
+      "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+      "decision": "APPROVE",
+      "reason": "Verified business need and appropriate access duration"
+    },
+    {
+      "id": "EV-004",
+      "at": "2026-12-01T08:04:00Z",
+      "kind": "approval",
+      "actor": "manager-finance",
+      "request": "REQ-701",
+      "stage": "manager",
+      "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+      "decision": "APPROVE",
+      "reason": "Verified business need and appropriate access duration"
+    },
+    {
+      "id": "EV-005",
+      "at": "2026-12-01T08:05:00Z",
+      "kind": "provision",
+      "actor": "operator-iam",
+      "request": "REQ-701",
+      "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4"
+    },
+    {
+      "id": "EV-006",
+      "at": "2026-12-01T08:06:00Z",
+      "kind": "approval",
+      "actor": "owner-payments",
+      "request": "REQ-701",
+      "stage": "owner",
+      "request_hash": "wrong",
+      "decision": "APPROVE",
+      "reason": "Verified business need and appropriate access duration"
+    },
+    {
+      "id": "EV-007",
+      "at": "2026-12-01T08:07:00Z",
+      "kind": "approval",
+      "actor": "owner-payments",
+      "request": "REQ-701",
+      "stage": "owner",
+      "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+      "decision": "APPROVE",
+      "reason": "Verified business need and appropriate access duration"
+    },
+    {
+      "id": "EV-008",
+      "at": "2026-12-01T08:08:00Z",
+      "kind": "provision",
+      "actor": "operator-iam",
+      "request": "REQ-701",
+      "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4"
+    },
+    {
+      "id": "EV-008",
+      "at": "2026-12-01T08:08:00Z",
+      "kind": "provision",
+      "actor": "operator-iam",
+      "request": "REQ-701",
+      "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4"
+    },
+    {
+      "id": "EV-010",
+      "at": "2026-12-01T08:09:00Z",
+      "kind": "request",
+      "actor": "demo-701",
+      "request": "REQ-702",
+      "person": "demo-701",
+      "entitlement": "FIN_APPROVE",
+      "expires": "2026-12-01T12:00:00Z",
+      "reason": "Documented business need for time-limited training assignment"
+    },
+    {
+      "id": "EV-011",
+      "at": "2026-12-01T08:10:00Z",
+      "kind": "request",
+      "actor": "demo-703",
+      "request": "REQ-703",
+      "person": "demo-703",
+      "entitlement": "FIN_REQUEST",
+      "expires": "2026-12-01T12:00:00Z",
+      "reason": "Documented business need for time-limited training assignment"
+    },
+    {
+      "id": "EV-012",
+      "at": "2026-12-01T08:11:00Z",
+      "kind": "request",
+      "actor": "demo-702",
+      "request": "REQ-704",
+      "person": "demo-702",
+      "entitlement": "HELPDESK_L2",
+      "expires": "2026-12-02T09:00:00Z",
+      "reason": "Documented business need for time-limited training assignment"
+    },
+    {
+      "id": "EV-013",
+      "at": "2026-12-01T08:12:00Z",
+      "kind": "approval",
+      "actor": "manager-support",
+      "request": "REQ-704",
+      "stage": "manager",
+      "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd",
+      "decision": "APPROVE",
+      "reason": "Verified business need and appropriate access duration"
+    },
+    {
+      "id": "EV-014",
+      "at": "2026-12-01T08:13:00Z",
+      "kind": "approval",
+      "actor": "owner-it",
+      "request": "REQ-704",
+      "stage": "owner",
+      "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd",
+      "decision": "APPROVE",
+      "reason": "Verified business need and appropriate access duration"
+    },
+    {
+      "id": "EV-015",
+      "at": "2026-12-01T08:14:00Z",
+      "kind": "provision",
+      "actor": "operator-iam",
+      "request": "REQ-704",
+      "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd"
+    },
+    {
+      "id": "EV-016",
+      "at": "2026-12-01T08:15:00Z",
+      "kind": "drift_remove",
+      "actor": "connector-fixture",
+      "person": "demo-702",
+      "entitlement": "HELPDESK_L2"
+    },
+    {
+      "id": "EV-017",
+      "at": "2026-12-01T08:16:00Z",
+      "kind": "drift_add",
+      "actor": "connector-fixture",
+      "person": "demo-701",
+      "entitlement": "HELPDESK_L2"
+    },
+    {
+      "id": "EV-018",
+      "at": "2026-12-01T08:17:00Z",
+      "kind": "drift_add",
+      "actor": "connector-fixture",
+      "person": "retired-identity",
+      "entitlement": "HELPDESK_L2"
+    },
+    {
+      "id": "EV-019",
+      "at": "2026-12-01T08:18:00Z",
+      "kind": "reconcile",
+      "actor": "auditor-iga",
+      "plan": "PLAN-01"
+    },
+    {
+      "id": "EV-020",
+      "at": "2026-12-01T08:19:00Z",
+      "kind": "approve_plan",
+      "actor": "approver-security",
+      "plan": "PLAN-01",
+      "plan_hash": "cc4f2c5acb1af8db945f03635fa37baba00b32057c0e704e1fdaa9b34283b97c"
+    },
+    {
+      "id": "EV-021",
+      "at": "2026-12-01T08:20:00Z",
+      "kind": "drift_add",
+      "actor": "connector-fixture",
+      "person": "demo-703",
+      "entitlement": "FIN_REQUEST"
+    },
+    {
+      "id": "EV-022",
+      "at": "2026-12-01T08:21:00Z",
+      "kind": "apply_plan",
+      "actor": "operator-iam",
+      "plan": "PLAN-01",
+      "plan_hash": "cc4f2c5acb1af8db945f03635fa37baba00b32057c0e704e1fdaa9b34283b97c"
+    },
+    {
+      "id": "EV-023",
+      "at": "2026-12-01T08:22:00Z",
+      "kind": "reconcile",
+      "actor": "auditor-iga",
+      "plan": "PLAN-02"
+    },
+    {
+      "id": "EV-024",
+      "at": "2026-12-01T08:23:00Z",
+      "kind": "approve_plan",
+      "actor": "approver-security",
+      "plan": "PLAN-02",
+      "plan_hash": "388f6c77cba069ba482bb8fb6e7912cad3198d5cf2391dfe3576e5bbd375f20f"
+    },
+    {
+      "id": "EV-025",
+      "at": "2026-12-01T08:24:00Z",
+      "kind": "apply_plan",
+      "actor": "operator-iam",
+      "plan": "PLAN-02",
+      "plan_hash": "388f6c77cba069ba482bb8fb6e7912cad3198d5cf2391dfe3576e5bbd375f20f"
+    },
+    {
+      "id": "EV-026",
+      "at": "2026-12-01T08:25:00Z",
+      "kind": "review",
+      "actor": "owner-it",
+      "review": "REV-01",
+      "person": "demo-702",
+      "entitlement": "HELPDESK_L2",
+      "decision": "REMOVE",
+      "reason": "Assignment ended; no remaining business justification"
+    },
+    {
+      "id": "EV-027",
+      "at": "2026-12-01T08:26:00Z",
+      "kind": "reconcile",
+      "actor": "auditor-iga",
+      "plan": "PLAN-03"
+    },
+    {
+      "id": "EV-028",
+      "at": "2026-12-01T08:27:00Z",
+      "kind": "approve_plan",
+      "actor": "approver-security",
+      "plan": "PLAN-03",
+      "plan_hash": "5783d932b3f394c8b448276c611064d5771e7120df500dd9ed206b412039bec9"
+    },
+    {
+      "id": "EV-029",
+      "at": "2026-12-01T08:28:00Z",
+      "kind": "apply_plan",
+      "actor": "operator-iam",
+      "plan": "PLAN-03",
+      "plan_hash": "5783d932b3f394c8b448276c611064d5771e7120df500dd9ed206b412039bec9"
+    },
+    {
+      "id": "EV-030",
+      "at": "2026-12-01T16:01:00Z",
+      "kind": "expire",
+      "actor": "service-expiry"
+    },
+    {
+      "id": "EV-031",
+      "at": "2026-12-01T16:02:00Z",
+      "kind": "reconcile",
+      "actor": "auditor-iga",
+      "plan": "PLAN-04"
+    }
+  ]
+}

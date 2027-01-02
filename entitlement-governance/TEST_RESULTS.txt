@@ -1,0 +1,28 @@
+test_audit_tampering_detected (test_entitlement_governance.GovernanceTest.test_audit_tampering_detected) ... ok
+test_cli_entrypoint_no_overwrite (test_entitlement_governance.GovernanceTest.test_cli_entrypoint_no_overwrite) ... ok
+test_denial_stops_request (test_entitlement_governance.GovernanceTest.test_denial_stops_request) ... ok
+test_distinct_owner_manager (test_entitlement_governance.GovernanceTest.test_distinct_owner_manager) ... ok
+test_expired_request_cannot_provision (test_entitlement_governance.GovernanceTest.test_expired_request_cannot_provision) ... ok
+test_expiry_is_verified (test_entitlement_governance.GovernanceTest.test_expiry_is_verified) ... ok
+test_final_state (test_entitlement_governance.GovernanceTest.test_final_state) ... ok
+test_full_fixture_matches (test_entitlement_governance.GovernanceTest.test_full_fixture_matches) ... ok
+test_grant_and_replay (test_entitlement_governance.GovernanceTest.test_grant_and_replay) ... ok
+test_inactive_subject (test_entitlement_governance.GovernanceTest.test_inactive_subject) ... ok
+test_independent_operator (test_entitlement_governance.GovernanceTest.test_independent_operator) ... ok
+test_modified_hash_rejected (test_entitlement_governance.GovernanceTest.test_modified_hash_rejected) ... ok
+test_one_approval_insufficient (test_entitlement_governance.GovernanceTest.test_one_approval_insufficient) ... ok
+test_out_of_order_owner_approval (test_entitlement_governance.GovernanceTest.test_out_of_order_owner_approval) ... ok
+test_plan_requires_approval (test_entitlement_governance.GovernanceTest.test_plan_requires_approval) ... ok
+test_privilege_duration (test_entitlement_governance.GovernanceTest.test_privilege_duration) ... ok
+test_review_revokes_and_does_not_restore (test_entitlement_governance.GovernanceTest.test_review_revokes_and_does_not_restore) ... ok
+test_self_approval (test_entitlement_governance.GovernanceTest.test_self_approval) ... ok
+test_sod_block (test_entitlement_governance.GovernanceTest.test_sod_block) ... ok
+test_sod_rechecked_at_execution (test_entitlement_governance.GovernanceTest.test_sod_rechecked_at_execution) ... ok
+test_stale_reconciliation_no_write (test_entitlement_governance.GovernanceTest.test_stale_reconciliation_no_write) ... ok
+test_unknown_record_escalated_not_deleted (test_entitlement_governance.GovernanceTest.test_unknown_record_escalated_not_deleted) ... ok
+test_wrong_owner_cannot_review (test_entitlement_governance.GovernanceTest.test_wrong_owner_cannot_review) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.374s
+
+OK

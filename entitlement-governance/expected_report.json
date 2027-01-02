@@ -1,0 +1,946 @@
+{
+  "active_grants": [],
+  "audit": [
+    {
+      "event": {
+        "actor": "demo-701",
+        "at": "2026-12-01T08:01:00Z",
+        "entitlement": "FIN_REQUEST",
+        "expires": "2026-12-01T16:00:00Z",
+        "id": "EV-001",
+        "kind": "request",
+        "person": "demo-701",
+        "reason": "Documented business need for time-limited training assignment",
+        "request": "REQ-701"
+      },
+      "hash": "08a54ac43d3fd8395c00c45c135ccd7156f7133738e072fa2516902aa6456a5d",
+      "outcome": "APPLIED",
+      "previous_hash": "GENESIS",
+      "result": {
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4"
+      },
+      "seq": 1
+    },
+    {
+      "event": {
+        "actor": "owner-payments",
+        "at": "2026-12-01T08:02:00Z",
+        "decision": "APPROVE",
+        "id": "EV-002",
+        "kind": "approval",
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+        "stage": "owner"
+      },
+      "hash": "ecd293e46536a32d0f2e14fb43d6d4ba495f1df696d08c91db356e668f3cdc96",
+      "outcome": "BLOCKED",
+      "previous_hash": "08a54ac43d3fd8395c00c45c135ccd7156f7133738e072fa2516902aa6456a5d",
+      "result": {
+        "reason": "Manager approval must come first"
+      },
+      "seq": 2
+    },
+    {
+      "event": {
+        "actor": "demo-701",
+        "at": "2026-12-01T08:03:00Z",
+        "decision": "APPROVE",
+        "id": "EV-003",
+        "kind": "approval",
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+        "stage": "manager"
+      },
+      "hash": "2c3809af8ceb5fe500f1c02299504d64d5f278de9a0660ecc16dcfb841ec65ec",
+      "outcome": "BLOCKED",
+      "previous_hash": "ecd293e46536a32d0f2e14fb43d6d4ba495f1df696d08c91db356e668f3cdc96",
+      "result": {
+        "reason": "Subject cannot self-approve"
+      },
+      "seq": 3
+    },
+    {
+      "event": {
+        "actor": "manager-finance",
+        "at": "2026-12-01T08:04:00Z",
+        "decision": "APPROVE",
+        "id": "EV-004",
+        "kind": "approval",
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+        "stage": "manager"
+      },
+      "hash": "1d0b6744681052a47ee11ac0737f74e6e6199af3c7638f5619b4950d69cdd2d8",
+      "outcome": "APPLIED",
+      "previous_hash": "2c3809af8ceb5fe500f1c02299504d64d5f278de9a0660ecc16dcfb841ec65ec",
+      "result": {
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+        "stage": "manager",
+        "state": "PENDING"
+      },
+      "seq": 4
+    },
+    {
+      "event": {
+        "actor": "operator-iam",
+        "at": "2026-12-01T08:05:00Z",
+        "id": "EV-005",
+        "kind": "provision",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4"
+      },
+      "hash": "d0e6eadbae4c1dd9c0e5923529f271858161f9296571386b739884182022d793",
+      "outcome": "BLOCKED",
+      "previous_hash": "1d0b6744681052a47ee11ac0737f74e6e6199af3c7638f5619b4950d69cdd2d8",
+      "result": {
+        "reason": "Both approvals required"
+      },
+      "seq": 5
+    },
+    {
+      "event": {
+        "actor": "owner-payments",
+        "at": "2026-12-01T08:06:00Z",
+        "decision": "APPROVE",
+        "id": "EV-006",
+        "kind": "approval",
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-701",
+        "request_hash": "wrong",
+        "stage": "owner"
+      },
+      "hash": "879b8d0c1e84bc419b631aedb9be082ab167eb0e8bb9e21859fa27c55e9006eb",
+      "outcome": "BLOCKED",
+      "previous_hash": "d0e6eadbae4c1dd9c0e5923529f271858161f9296571386b739884182022d793",
+      "result": {
+        "reason": "Approval is not bound to current request"
+      },
+      "seq": 6
+    },
+    {
+      "event": {
+        "actor": "owner-payments",
+        "at": "2026-12-01T08:07:00Z",
+        "decision": "APPROVE",
+        "id": "EV-007",
+        "kind": "approval",
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+        "stage": "owner"
+      },
+      "hash": "9f39ad65476b98c5c866e571ffb6121ad25c532510c7bb6cc7649890b9708b39",
+      "outcome": "APPLIED",
+      "previous_hash": "879b8d0c1e84bc419b631aedb9be082ab167eb0e8bb9e21859fa27c55e9006eb",
+      "result": {
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+        "stage": "owner",
+        "state": "APPROVED"
+      },
+      "seq": 7
+    },
+    {
+      "event": {
+        "actor": "operator-iam",
+        "at": "2026-12-01T08:08:00Z",
+        "id": "EV-008",
+        "kind": "provision",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4"
+      },
+      "hash": "e68539f5d1c57fbfb474b37ad8334a2f0fd6cba4690ef4d350ce0478dc85b7e9",
+      "outcome": "APPLIED",
+      "previous_hash": "9f39ad65476b98c5c866e571ffb6121ad25c532510c7bb6cc7649890b9708b39",
+      "result": {
+        "entitlement": "FIN_REQUEST",
+        "expires": "2026-12-01T16:00:00Z",
+        "person": "demo-701",
+        "verified": true
+      },
+      "seq": 8
+    },
+    {
+      "event": {
+        "actor": "operator-iam",
+        "at": "2026-12-01T08:08:00Z",
+        "id": "EV-008",
+        "kind": "provision",
+        "request": "REQ-701",
+        "request_hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4"
+      },
+      "hash": "3f51cb98d77a7eac2c5aefc3758d3844ebe4daec9402bd293b597cc01a0c9116",
+      "outcome": "NOOP",
+      "previous_hash": "e68539f5d1c57fbfb474b37ad8334a2f0fd6cba4690ef4d350ce0478dc85b7e9",
+      "result": {
+        "reason": "Exact event replay"
+      },
+      "seq": 9
+    },
+    {
+      "event": {
+        "actor": "demo-701",
+        "at": "2026-12-01T08:09:00Z",
+        "entitlement": "FIN_APPROVE",
+        "expires": "2026-12-01T12:00:00Z",
+        "id": "EV-010",
+        "kind": "request",
+        "person": "demo-701",
+        "reason": "Documented business need for time-limited training assignment",
+        "request": "REQ-702"
+      },
+      "hash": "3821534a4fa9896553f7de695837d5d682d4c92c083af52222d63d40fdbfd73f",
+      "outcome": "BLOCKED",
+      "previous_hash": "3f51cb98d77a7eac2c5aefc3758d3844ebe4daec9402bd293b597cc01a0c9116",
+      "result": {
+        "reason": "Separation-of-duties conflict"
+      },
+      "seq": 10
+    },
+    {
+      "event": {
+        "actor": "demo-703",
+        "at": "2026-12-01T08:10:00Z",
+        "entitlement": "FIN_REQUEST",
+        "expires": "2026-12-01T12:00:00Z",
+        "id": "EV-011",
+        "kind": "request",
+        "person": "demo-703",
+        "reason": "Documented business need for time-limited training assignment",
+        "request": "REQ-703"
+      },
+      "hash": "6dc7231fc5fe07b276e9a7633bc1de77949b2c91df6c7b51ee9272f3fb84d192",
+      "outcome": "BLOCKED",
+      "previous_hash": "3821534a4fa9896553f7de695837d5d682d4c92c083af52222d63d40fdbfd73f",
+      "result": {
+        "reason": "Identity not eligible"
+      },
+      "seq": 11
+    },
+    {
+      "event": {
+        "actor": "demo-702",
+        "at": "2026-12-01T08:11:00Z",
+        "entitlement": "HELPDESK_L2",
+        "expires": "2026-12-02T09:00:00Z",
+        "id": "EV-012",
+        "kind": "request",
+        "person": "demo-702",
+        "reason": "Documented business need for time-limited training assignment",
+        "request": "REQ-704"
+      },
+      "hash": "3a746906f28e7461fe3ebf3c12f18d99ab4f44fd04d4e9558b7e33d154d0a9ea",
+      "outcome": "APPLIED",
+      "previous_hash": "6dc7231fc5fe07b276e9a7633bc1de77949b2c91df6c7b51ee9272f3fb84d192",
+      "result": {
+        "request": "REQ-704",
+        "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd"
+      },
+      "seq": 12
+    },
+    {
+      "event": {
+        "actor": "manager-support",
+        "at": "2026-12-01T08:12:00Z",
+        "decision": "APPROVE",
+        "id": "EV-013",
+        "kind": "approval",
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-704",
+        "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd",
+        "stage": "manager"
+      },
+      "hash": "194ebcc2049df8e3aba0ce5721e4952a9c5ff0023a8c4e267aa76b41fe15095d",
+      "outcome": "APPLIED",
+      "previous_hash": "3a746906f28e7461fe3ebf3c12f18d99ab4f44fd04d4e9558b7e33d154d0a9ea",
+      "result": {
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-704",
+        "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd",
+        "stage": "manager",
+        "state": "PENDING"
+      },
+      "seq": 13
+    },
+    {
+      "event": {
+        "actor": "owner-it",
+        "at": "2026-12-01T08:13:00Z",
+        "decision": "APPROVE",
+        "id": "EV-014",
+        "kind": "approval",
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-704",
+        "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd",
+        "stage": "owner"
+      },
+      "hash": "dd290820d2d94d0da06f9db50498fe81fcb8fc7df7df8cd92247fa5bdede6235",
+      "outcome": "APPLIED",
+      "previous_hash": "194ebcc2049df8e3aba0ce5721e4952a9c5ff0023a8c4e267aa76b41fe15095d",
+      "result": {
+        "reason": "Verified business need and appropriate access duration",
+        "request": "REQ-704",
+        "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd",
+        "stage": "owner",
+        "state": "APPROVED"
+      },
+      "seq": 14
+    },
+    {
+      "event": {
+        "actor": "operator-iam",
+        "at": "2026-12-01T08:14:00Z",
+        "id": "EV-015",
+        "kind": "provision",
+        "request": "REQ-704",
+        "request_hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd"
+      },
+      "hash": "5a7fe35437eaa1ca52ce670bfd0153598b51241332b36b481ba6da8d8dc3bf8a",
+      "outcome": "APPLIED",
+      "previous_hash": "dd290820d2d94d0da06f9db50498fe81fcb8fc7df7df8cd92247fa5bdede6235",
+      "result": {
+        "entitlement": "HELPDESK_L2",
+        "expires": "2026-12-02T09:00:00Z",
+        "person": "demo-702",
+        "verified": true
+      },
+      "seq": 15
+    },
+    {
+      "event": {
+        "actor": "connector-fixture",
+        "at": "2026-12-01T08:15:00Z",
+        "entitlement": "HELPDESK_L2",
+        "id": "EV-016",
+        "kind": "drift_remove",
+        "person": "demo-702"
+      },
+      "hash": "5c3e0e5f8e0692aa6564181864a4702fce538ed7120186e170a1f4e151703f0d",
+      "outcome": "APPLIED",
+      "previous_hash": "5a7fe35437eaa1ca52ce670bfd0153598b51241332b36b481ba6da8d8dc3bf8a",
+      "result": {
+        "entitlement": "HELPDESK_L2",
+        "observed": false,
+        "person": "demo-702"
+      },
+      "seq": 16
+    },
+    {
+      "event": {
+        "actor": "connector-fixture",
+        "at": "2026-12-01T08:16:00Z",
+        "entitlement": "HELPDESK_L2",
+        "id": "EV-017",
+        "kind": "drift_add",
+        "person": "demo-701"
+      },
+      "hash": "3340e886c90e284541f9e5af5e6b038f36cb0739c34f8a584d772d6b608702ca",
+      "outcome": "APPLIED",
+      "previous_hash": "5c3e0e5f8e0692aa6564181864a4702fce538ed7120186e170a1f4e151703f0d",
+      "result": {
+        "entitlement": "HELPDESK_L2",
+        "observed": true,
+        "person": "demo-701"
+      },
+      "seq": 17
+    },
+    {
+      "event": {
+        "actor": "connector-fixture",
+        "at": "2026-12-01T08:17:00Z",
+        "entitlement": "HELPDESK_L2",
+        "id": "EV-018",
+        "kind": "drift_add",
+        "person": "retired-identity"
+      },
+      "hash": "f0097db517df68f1a3197ed26ab81d0e8c54bbc0ef4a2311ae186553ce3fb9f0",
+      "outcome": "APPLIED",
+      "previous_hash": "3340e886c90e284541f9e5af5e6b038f36cb0739c34f8a584d772d6b608702ca",
+      "result": {
+        "entitlement": "HELPDESK_L2",
+        "observed": true,
+        "person": "retired-identity"
+      },
+      "seq": 18
+    },
+    {
+      "event": {
+        "actor": "auditor-iga",
+        "at": "2026-12-01T08:18:00Z",
+        "id": "EV-019",
+        "kind": "reconcile",
+        "plan": "PLAN-01"
+      },
+      "hash": "84fd8adf7e04579548e96cf4ac73faa8aef4989ea6b7317828e58b176d20922d",
+      "outcome": "APPLIED",
+      "previous_hash": "f0097db517df68f1a3197ed26ab81d0e8c54bbc0ef4a2311ae186553ce3fb9f0",
+      "result": {
+        "add": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-01",
+        "plan_hash": "cc4f2c5acb1af8db945f03635fa37baba00b32057c0e704e1fdaa9b34283b97c",
+        "remove": [
+          [
+            "demo-701",
+            "HELPDESK_L2"
+          ]
+        ],
+        "review_removals": [],
+        "revision": 5
+      },
+      "seq": 19
+    },
+    {
+      "event": {
+        "actor": "approver-security",
+        "at": "2026-12-01T08:19:00Z",
+        "id": "EV-020",
+        "kind": "approve_plan",
+        "plan": "PLAN-01",
+        "plan_hash": "cc4f2c5acb1af8db945f03635fa37baba00b32057c0e704e1fdaa9b34283b97c"
+      },
+      "hash": "f40513bdd8e1b26d90c794ea30e2253396cb083f965285172c6c3b4883e542fd",
+      "outcome": "APPLIED",
+      "previous_hash": "84fd8adf7e04579548e96cf4ac73faa8aef4989ea6b7317828e58b176d20922d",
+      "result": {
+        "plan": "PLAN-01",
+        "plan_hash": "cc4f2c5acb1af8db945f03635fa37baba00b32057c0e704e1fdaa9b34283b97c"
+      },
+      "seq": 20
+    },
+    {
+      "event": {
+        "actor": "connector-fixture",
+        "at": "2026-12-01T08:20:00Z",
+        "entitlement": "FIN_REQUEST",
+        "id": "EV-021",
+        "kind": "drift_add",
+        "person": "demo-703"
+      },
+      "hash": "32a631c1537491589e71877e57fe9cb17b1adce5398d7c48acf8d7cee9503dbd",
+      "outcome": "APPLIED",
+      "previous_hash": "f40513bdd8e1b26d90c794ea30e2253396cb083f965285172c6c3b4883e542fd",
+      "result": {
+        "entitlement": "FIN_REQUEST",
+        "observed": true,
+        "person": "demo-703"
+      },
+      "seq": 21
+    },
+    {
+      "event": {
+        "actor": "operator-iam",
+        "at": "2026-12-01T08:21:00Z",
+        "id": "EV-022",
+        "kind": "apply_plan",
+        "plan": "PLAN-01",
+        "plan_hash": "cc4f2c5acb1af8db945f03635fa37baba00b32057c0e704e1fdaa9b34283b97c"
+      },
+      "hash": "00fa5bed379caaf3ff96b621a7e949a85234bb996bec9afe2f1e7f0887f01e39",
+      "outcome": "BLOCKED",
+      "previous_hash": "32a631c1537491589e71877e57fe9cb17b1adce5398d7c48acf8d7cee9503dbd",
+      "result": {
+        "reason": "Stale plan or wrong hash"
+      },
+      "seq": 22
+    },
+    {
+      "event": {
+        "actor": "auditor-iga",
+        "at": "2026-12-01T08:22:00Z",
+        "id": "EV-023",
+        "kind": "reconcile",
+        "plan": "PLAN-02"
+      },
+      "hash": "9a5d32f16a732d31db0974543e48e187fa4197f3da332f7c4fc621575cdc07ae",
+      "outcome": "APPLIED",
+      "previous_hash": "00fa5bed379caaf3ff96b621a7e949a85234bb996bec9afe2f1e7f0887f01e39",
+      "result": {
+        "add": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-02",
+        "plan_hash": "388f6c77cba069ba482bb8fb6e7912cad3198d5cf2391dfe3576e5bbd375f20f",
+        "remove": [
+          [
+            "demo-701",
+            "HELPDESK_L2"
+          ],
+          [
+            "demo-703",
+            "FIN_REQUEST"
+          ]
+        ],
+        "review_removals": [],
+        "revision": 6
+      },
+      "seq": 23
+    },
+    {
+      "event": {
+        "actor": "approver-security",
+        "at": "2026-12-01T08:23:00Z",
+        "id": "EV-024",
+        "kind": "approve_plan",
+        "plan": "PLAN-02",
+        "plan_hash": "388f6c77cba069ba482bb8fb6e7912cad3198d5cf2391dfe3576e5bbd375f20f"
+      },
+      "hash": "3909d011322ff7cc9187c5904c4e1625818bd7eeabb3c62fa7aa299a69d9c343",
+      "outcome": "APPLIED",
+      "previous_hash": "9a5d32f16a732d31db0974543e48e187fa4197f3da332f7c4fc621575cdc07ae",
+      "result": {
+        "plan": "PLAN-02",
+        "plan_hash": "388f6c77cba069ba482bb8fb6e7912cad3198d5cf2391dfe3576e5bbd375f20f"
+      },
+      "seq": 24
+    },
+    {
+      "event": {
+        "actor": "operator-iam",
+        "at": "2026-12-01T08:24:00Z",
+        "id": "EV-025",
+        "kind": "apply_plan",
+        "plan": "PLAN-02",
+        "plan_hash": "388f6c77cba069ba482bb8fb6e7912cad3198d5cf2391dfe3576e5bbd375f20f"
+      },
+      "hash": "2ec2fdcad3472de6bc4c9416178a2848ec73788f5491f0a5a5b995d52a200743",
+      "outcome": "APPLIED",
+      "previous_hash": "3909d011322ff7cc9187c5904c4e1625818bd7eeabb3c62fa7aa299a69d9c343",
+      "result": {
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-02",
+        "remaining_excess": [
+          [
+            "retired-identity",
+            "HELPDESK_L2"
+          ]
+        ],
+        "remaining_missing": [],
+        "verified_adds": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "verified_removals": [
+          [
+            "demo-701",
+            "HELPDESK_L2"
+          ],
+          [
+            "demo-703",
+            "FIN_REQUEST"
+          ]
+        ]
+      },
+      "seq": 25
+    },
+    {
+      "event": {
+        "actor": "owner-it",
+        "at": "2026-12-01T08:25:00Z",
+        "decision": "REMOVE",
+        "entitlement": "HELPDESK_L2",
+        "id": "EV-026",
+        "kind": "review",
+        "person": "demo-702",
+        "reason": "Assignment ended; no remaining business justification",
+        "review": "REV-01"
+      },
+      "hash": "9aa92991d24fad796d09135f5362ac8d96a0817a968bcff6de343a90f62cd10f",
+      "outcome": "APPLIED",
+      "previous_hash": "2ec2fdcad3472de6bc4c9416178a2848ec73788f5491f0a5a5b995d52a200743",
+      "result": {
+        "actor": "owner-it",
+        "decision": "REMOVE",
+        "entitlement": "HELPDESK_L2",
+        "grant_request": "REQ-704",
+        "person": "demo-702",
+        "reason": "Assignment ended; no remaining business justification",
+        "review": "REV-01"
+      },
+      "seq": 26
+    },
+    {
+      "event": {
+        "actor": "auditor-iga",
+        "at": "2026-12-01T08:26:00Z",
+        "id": "EV-027",
+        "kind": "reconcile",
+        "plan": "PLAN-03"
+      },
+      "hash": "69155fdf40ac75d3178ea2fae8b8920077da381332b2ae39f854176b43fe7978",
+      "outcome": "APPLIED",
+      "previous_hash": "9aa92991d24fad796d09135f5362ac8d96a0817a968bcff6de343a90f62cd10f",
+      "result": {
+        "add": [],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-03",
+        "plan_hash": "5783d932b3f394c8b448276c611064d5771e7120df500dd9ed206b412039bec9",
+        "remove": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "review_removals": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "revision": 8
+      },
+      "seq": 27
+    },
+    {
+      "event": {
+        "actor": "approver-security",
+        "at": "2026-12-01T08:27:00Z",
+        "id": "EV-028",
+        "kind": "approve_plan",
+        "plan": "PLAN-03",
+        "plan_hash": "5783d932b3f394c8b448276c611064d5771e7120df500dd9ed206b412039bec9"
+      },
+      "hash": "85dbbbf02a6b3ed25868f2178c4267fd7ddb306d430f8ba40a9254e45e94e7bd",
+      "outcome": "APPLIED",
+      "previous_hash": "69155fdf40ac75d3178ea2fae8b8920077da381332b2ae39f854176b43fe7978",
+      "result": {
+        "plan": "PLAN-03",
+        "plan_hash": "5783d932b3f394c8b448276c611064d5771e7120df500dd9ed206b412039bec9"
+      },
+      "seq": 28
+    },
+    {
+      "event": {
+        "actor": "operator-iam",
+        "at": "2026-12-01T08:28:00Z",
+        "id": "EV-029",
+        "kind": "apply_plan",
+        "plan": "PLAN-03",
+        "plan_hash": "5783d932b3f394c8b448276c611064d5771e7120df500dd9ed206b412039bec9"
+      },
+      "hash": "c882023d9dd420585f5634a1445682907016268bd222fb9b2946f4eaf241b8d7",
+      "outcome": "APPLIED",
+      "previous_hash": "85dbbbf02a6b3ed25868f2178c4267fd7ddb306d430f8ba40a9254e45e94e7bd",
+      "result": {
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-03",
+        "remaining_excess": [
+          [
+            "retired-identity",
+            "HELPDESK_L2"
+          ]
+        ],
+        "remaining_missing": [],
+        "verified_adds": [],
+        "verified_removals": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ]
+      },
+      "seq": 29
+    },
+    {
+      "event": {
+        "actor": "service-expiry",
+        "at": "2026-12-01T16:01:00Z",
+        "id": "EV-030",
+        "kind": "expire"
+      },
+      "hash": "e2911a467644b65ff8324a8396d83b28f79ab303e113abf9c21504bf25e7ecab",
+      "outcome": "APPLIED",
+      "previous_hash": "c882023d9dd420585f5634a1445682907016268bd222fb9b2946f4eaf241b8d7",
+      "result": {
+        "expired": [
+          [
+            "demo-701",
+            "FIN_REQUEST"
+          ]
+        ],
+        "verified_absent": true
+      },
+      "seq": 30
+    },
+    {
+      "event": {
+        "actor": "auditor-iga",
+        "at": "2026-12-01T16:02:00Z",
+        "id": "EV-031",
+        "kind": "reconcile",
+        "plan": "PLAN-04"
+      },
+      "hash": "b553274e30aac482009067086832079f63927bb93e2376bf576429e89a1800b0",
+      "outcome": "APPLIED",
+      "previous_hash": "e2911a467644b65ff8324a8396d83b28f79ab303e113abf9c21504bf25e7ecab",
+      "result": {
+        "add": [],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-04",
+        "plan_hash": "35a14dab96609ab198795cea548ba17c3e8e7165ea78ccab15df0223f39aa304",
+        "remove": [],
+        "review_removals": [],
+        "revision": 10
+      },
+      "seq": 31
+    }
+  ],
+  "clock": "2026-12-01T16:02:00+00:00",
+  "excess": [
+    [
+      "retired-identity",
+      "HELPDESK_L2"
+    ]
+  ],
+  "missing": [],
+  "observed": [
+    [
+      "retired-identity",
+      "HELPDESK_L2"
+    ]
+  ],
+  "plans": {
+    "PLAN-01": {
+      "applied": false,
+      "approved": "approver-security",
+      "hash": "cc4f2c5acb1af8db945f03635fa37baba00b32057c0e704e1fdaa9b34283b97c",
+      "payload": {
+        "add": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-01",
+        "remove": [
+          [
+            "demo-701",
+            "HELPDESK_L2"
+          ]
+        ],
+        "review_removals": [],
+        "revision": 5
+      }
+    },
+    "PLAN-02": {
+      "applied": true,
+      "approved": "approver-security",
+      "hash": "388f6c77cba069ba482bb8fb6e7912cad3198d5cf2391dfe3576e5bbd375f20f",
+      "payload": {
+        "add": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-02",
+        "remove": [
+          [
+            "demo-701",
+            "HELPDESK_L2"
+          ],
+          [
+            "demo-703",
+            "FIN_REQUEST"
+          ]
+        ],
+        "review_removals": [],
+        "revision": 6
+      }
+    },
+    "PLAN-03": {
+      "applied": true,
+      "approved": "approver-security",
+      "hash": "5783d932b3f394c8b448276c611064d5771e7120df500dd9ed206b412039bec9",
+      "payload": {
+        "add": [],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-03",
+        "remove": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "review_removals": [
+          [
+            "demo-702",
+            "HELPDESK_L2"
+          ]
+        ],
+        "revision": 8
+      }
+    },
+    "PLAN-04": {
+      "applied": false,
+      "approved": null,
+      "hash": "35a14dab96609ab198795cea548ba17c3e8e7165ea78ccab15df0223f39aa304",
+      "payload": {
+        "add": [],
+        "auditor": "auditor-iga",
+        "escalations": [
+          {
+            "key": [
+              "retired-identity",
+              "HELPDESK_L2"
+            ],
+            "reason": "Unknown source identity or entitlement; manual investigation"
+          }
+        ],
+        "plan": "PLAN-04",
+        "remove": [],
+        "review_removals": [],
+        "revision": 10
+      }
+    }
+  },
+  "requests": {
+    "REQ-701": {
+      "approvals": {
+        "manager": "manager-finance",
+        "owner": "owner-payments"
+      },
+      "hash": "8921eb3bb7680576e4c613d75e2d22d5e766f21a7e666961a78ef798e90619d4",
+      "payload": {
+        "entitlement": "FIN_REQUEST",
+        "expires": "2026-12-01T16:00:00Z",
+        "person": "demo-701",
+        "reason": "Documented business need for time-limited training assignment",
+        "request": "REQ-701"
+      },
+      "state": "EXPIRED"
+    },
+    "REQ-704": {
+      "approvals": {
+        "manager": "manager-support",
+        "owner": "owner-it"
+      },
+      "hash": "b9c8d97b6d14635751d5e31a50598edf8908c16a302d4097cbb84aa4945566dd",
+      "payload": {
+        "entitlement": "HELPDESK_L2",
+        "expires": "2026-12-02T09:00:00Z",
+        "person": "demo-702",
+        "reason": "Documented business need for time-limited training assignment",
+        "request": "REQ-704"
+      },
+      "state": "REVOKED"
+    }
+  },
+  "reviews": {
+    "REV-01": {
+      "actor": "owner-it",
+      "decision": "REMOVE",
+      "entitlement": "HELPDESK_L2",
+      "grant_request": "REQ-704",
+      "person": "demo-702",
+      "reason": "Assignment ended; no remaining business justification",
+      "review": "REV-01"
+    }
+  },
+  "revision": 10,
+  "simulation_only": true,
+  "summary": {
+    "APPLIED": 23,
+    "BLOCKED": 7,
+    "NOOP": 1
+  }
+}
